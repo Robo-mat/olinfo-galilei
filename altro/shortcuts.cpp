@@ -21,6 +21,10 @@ using vvl = vector<vl>;
 using graph = vvi; // non pesato
 using wgraph = vector<vector<all>>;  // pesato
 
+// unordered
+#define uset unordered_set
+#define umap unordered_map
+
 // geometria
 using point = complex<ll>; // ll, int, float, double, ...
 using poly = vector<point>;
