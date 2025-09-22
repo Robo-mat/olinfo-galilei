@@ -7,7 +7,7 @@ using namespace std;
 using ll =long long;
 using vl = vector<ll>;
 
-int gp2(int n){
+int log2(int n){
     return 31 - __builtin_clz(n);
 }
 
@@ -21,7 +21,7 @@ struct findmin {
 
     void init(int N, const vl &V){
 
-        int P = gp2(N);
+        int P = log2(N);
         M.assign(N, vl(P+1));
 
         forall(i, 0, N)
@@ -36,7 +36,7 @@ struct findmin {
     }
 
     ll getmin(int l, int r){
-        int p = gp2(r-l);
+        int p = log2(r-l);
         return min(M[l][p], M[r - (1<<p)][p]);
     }
 };

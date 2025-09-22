@@ -7,6 +7,14 @@ using namespace std;
 using ll = long long;
 using vi = vector<int>;
 
+int log2(int n){
+    return 31 - __builtin_clz(n);
+}
+
+int log2(ll n){
+    return 63 - __builtin_clzll(n);
+}
+
 int gcd(int a, int b){
     if(a<b) swap(a, b);
     if(b==0) return a;
@@ -45,7 +53,7 @@ int phi(int n){
             while(n%i == 0) n/=i;
         }
     }
-    if(res == n) res--;
+    if(n>1) res -= res/n;
     return res;
 }
 
