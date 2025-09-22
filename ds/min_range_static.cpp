@@ -1,0 +1,52 @@
+#include <bits/stdc++.h>
+
+#define forall(i, s, e) for(int i=(s); i<(e); i++)
+
+using namespace std;
+
+using ll =long long;
+using vl = vector<ll>;
+
+int gp2(int n){
+    return 31 - __builtin_clz(n);
+}
+
+struct findmin {
+    vector<vl> M;
+
+    findmin() {}
+    findmin(int N, const vl &V){
+        init(N, V);
+    }
+
+    void init(int N, const vl &V){
+
+        int P = gp2(N);
+        M.assign(N, vl(P+1));
+
+        forall(i, 0, N)
+            M[i][0] = V[i];
+        
+        forall(p, 1, P+1){
+            int p2 = 1<<(p-1);
+            forall(i, 0, N-p2)
+                M[i][p] = min(M[i][p-1], M[i + p2][p-1]);
+        }
+        
+    }
+
+    ll getmin(int l, int r){
+        int p = gp2(r-l);
+        return min(M[l][p], M[r - (1<<p)][p]);
+    }
+};
+
+int main(){
+
+    int N = 5;
+    vl V = {1,2,3,4,5};
+
+    findmin M(N, V);
+
+    assert(M.getmin(1, 4) == 2);
+}
