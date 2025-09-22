@@ -30,8 +30,15 @@ ostream& operator<<(ostream &o, const array<T, N> &a){
 
 int main(){
     vector<int> v = {1,2,3};
-    cout<<"v = "<<v<<"\n"; // out: v = [1 2 3]
+    cout<<"v = "<<v<<"\n"; // out: "v = [1 2 3]"
 
     array<int, 4> a = {1,2,3,4};
-    cout<<"a = "<<a<<"\n"; // out: a = (1 2 3 4)
+    cout<<"a = "<<a<<"\n"; // out: "a = (1 2 3 4)"
+
+    cout<<"\n";
+
+    int x=100, y=1;
+    cout<<format("x: {:5}  y: {:5}\n", x++, y++);   // out: "x:   100  y:     1"
+    cout<<format("x: {:^5}  y: {:^5}\n", x++, y++); // out: "x:  101   y:   2  "
+    cout<<format("x: {:<5}  y: {:<5}\n", x, y);     // out: "x: 102    y: 3    "
 }
