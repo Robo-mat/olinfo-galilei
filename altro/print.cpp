@@ -41,4 +41,8 @@ int main(){
     cout<<format("x: {:5}  y: {:5}\n", x++, y++);   // out: "x:   100  y:     1"
     cout<<format("x: {:^5}  y: {:^5}\n", x++, y++); // out: "x:  101   y:   2  "
     cout<<format("x: {:<5}  y: {:<5}\n", x, y);     // out: "x: 102    y: 3    "
+
+    float pi = 3.14159265;
+    cout<<format("\npi: {:.4f}\n", pi);
+
 }
