@@ -1,0 +1,3 @@
+run() { g++ "$1.cpp" -std=c++23 -fsanitize=address,undefined -g -o $1 && "./$1"; };
+
+alias cls=clear
