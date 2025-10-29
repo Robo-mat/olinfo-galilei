@@ -4,15 +4,6 @@ using namespace std;
 using ll = long long;
 using vi = vector<int>;
 
-struct edge {
-    int s, e;
-    ll w;
-
-    bool operator<(const edge &other) const {
-        return w < other.w;
-    }
-};
-
 struct DSU {
     int N;
     vi R;
@@ -35,6 +26,45 @@ struct DSU {
     }
 };
 
+struct DSU2 { // versione modificata: aggiunge size() e merge con controllo
+    int N;
+    vi T; // T[i] e' il parent se i non e' radice altrimenti il negativo del numero di elementi nell'albero
+
+    DSU2(int N): N(N) {
+        T.assign(N, -1);
+    }
+
+    int find(int v){
+        return (T[v]<0)? v : T[v]=find(T[v]);
+    }
+
+    int size(int v){
+        return -T[find(v)];
+    }
+
+    bool merge(int a, int b){
+        a = find(a);
+        b = find(b);
+        if(a == b) return 0;
+
+        if(T[a] > T[b]) swap(a, b); // if(size(a) < size(b))
+
+        T[a] += T[b];
+        T[b] = a;
+        return 1;
+    }
+};
+
+
+struct edge {
+    int s, e;
+    ll w;
+
+    bool operator<(const edge &other) const {
+        return w < other.w;
+    }
+};
+
 pair<vi, ll> kruskal(int N, int M, vector<edge> &E){
 
     sort(E.begin(), E.end());
@@ -50,6 +80,7 @@ pair<vi, ll> kruskal(int N, int M, vector<edge> &E){
             sum += E[i].w;
         }
     }
+    
     return {res, sum};
 }
 
