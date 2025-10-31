@@ -31,8 +31,8 @@ struct strhash {
     }
 
     bool cmphash(int l1, int r1, int l2, int r2){
-        ll h1 = substr(l1, r1) * ppow[l2+1] % m;
-        ll h2 = substr(l2, r2) * ppow[l1+1] % m;
+        ll h1 = substr(l1, r1) * ppow[l2] % m;
+        ll h2 = substr(l2, r2) * ppow[l1] % m;
         return h1==h2;
     }
 };

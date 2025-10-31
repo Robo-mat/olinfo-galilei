@@ -3,7 +3,7 @@
 #define DEBUG
 
 #ifdef DEBUG
-    #define debug(...) print(cerr, __VA_ARGS__)
+    #define debug(...) println(cerr, __VA_ARGS__)
 #else
     #define debug(...)
 #endif
@@ -16,20 +16,20 @@ int main(){
 
     //cout<<"a "<<a<<"\tb "<<b<<"\tc "<<c<<"\td "<<d<<"\n";
 
-    debug("a {:^5}b {:^5}c {:^5}d {:^5}\n", a, b, c, d);
+    debug("a {:^5}b {:^5}c {:^5}d {:^5}", a, b, c, d);
 
     vector<int> v = {1,2,3,4,5};
 
     /* for(int i:v)cout<<i<<" ";
     cout<<"\n"; */
 
-    debug("{}\n", v);
+    debug("{}", v);
 
-    stack<int> pq;
-    pq.push(10);
-    pq.push(6);
-    pq.push(4);
-    pq.push(7);
+    stack<int> S;
+    S.push(10);
+    S.push(6);
+    S.push(4);
+    S.push(7);
 
-    debug("{}\n", pq);
+    debug("{}\n", S);
 }
