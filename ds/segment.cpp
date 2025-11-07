@@ -13,12 +13,12 @@ struct segment {
     vector<ll> T;
 
     segment() {};
-    segment(int N, const vl &V){
-        init(N, V);
+    segment(int n, const vl &V){
+        init(n, V);
     }
 
-    void init(int N, const vl &V) {
-        this->N = N;
+    void init(int n, const vl &V) {
+        N = n;
         T.resize(2*N);
 
         forall(i, 0, N)

@@ -28,7 +28,7 @@ int modexp(int b, int e, int m){
     int res = modexp(b, e/2, m);
     res = (res*res)%m;
 
-    if(e%2) res = (res*(b%m))%m;
+    if(e%2) res = (res * (b%m)) % m;
     return res;
 }
 
@@ -79,7 +79,7 @@ vi inverses(int N, const vi &v, int m){
     }
 
     int prod = (pref.back()*v.back())%m;
-    int inv_prod = inverse(prod, m);
+    int inv_prod = inverse(prod, m); // o inverse_mprime
 
     vi inv(N);
     forall(i, 0, N)

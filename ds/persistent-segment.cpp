@@ -13,18 +13,12 @@ struct node {
     ll val = IDENTITY;
 
     node() {}
-    node(int l, int r, ll val): l(l), r(r), val(val) {
-
-    }
+    node(int l, int r, ll val): l(l), r(r), val(val) {}
 
     void upd(const vector<node> &T){
         val = T[l].val + T[r].val;
     }
 };
-
-int log2(int n){
-    return 31 - __builtin_clz(n);
-}
 
 struct psegment {
     int N, N2;
@@ -32,22 +26,23 @@ struct psegment {
     vi roots;
 
     psegment() {}
-    psegment(int N, const vl &V){
-        init(N, V);
+    psegment(int n, const vl &V){
+        init(n, V);
     }
 
-    void init(int N, const vl &V){
+    void init(int n, const vl &V){
         roots.push_back(1);
         
-        this->N = N;
-        N2 = 1<<(log2(N)+1);
+        N = n;
+
+        for(N2 = 1; N2<N; N2*=2);
 
         T.resize(2*N2);
 
         for(int i=0; i<N; i++)
-            T[i+N].val = V[i];
+            T[i+N2].val = V[i];
         
-        for(int i=N-1; i>0; i--){
+        for(int i=N2-1; i>0; i--){
             T[i].l = 2*i;
             T[i].r = 2*i+1;
             T[i].upd(T);
@@ -80,7 +75,6 @@ struct psegment {
     }
 
     ll query(int i, int tl, int tr, int l, int r){
-        cout<<"query("<<i<<" "<<tl<<" "<<tr<<" "<<l<<" "<<r<<")\n";
         if(l>tr || r<tl) return IDENTITY;
         if(l<=tl && r>=tr) return T[i].val;
         
@@ -88,12 +82,12 @@ struct psegment {
         return query(T[i].l, tl, tm, l, r) + query(T[i].r, tm+1, tr, l, r);
     }
 
-    ll query(int version, int l, int r){
-        return query(roots[version], 0, N2-1, l, r);
+    ll query(int version, int l, int r){ // [l, r)
+        return query(roots[version], 0, N2-1, l, r-1);
     }
 
-    ll query(int l, int r){
-        return query(roots.back(), 0, N2-1, l, r);
+    ll query(int l, int r){ // [l, r)
+        return query(roots.back(), 0, N2-1, l, r-1);
     }
 };
 
@@ -104,15 +98,10 @@ int main(){
 
     psegment S(N, v);
 
-    for(auto n:S.T){
-        cout<<n.val<<" "<<n.l<<" "<<n.r<<"\n";
-    }
+    assert(S.query(1, 4) == 2+3+4);
 
-    cout<<S.query(2,4)<<"\n";
-    assert(S.query(1, 3) == 2+3+4);
+    S.upd(1, 10);
 
-    S.upd(2, 10);
-
-    assert(S.query(1, 3) == 10+3+4);
-    assert(S.query(0, 1, 3) == 2+3+4);
+    assert(S.query(1, 4) == 10+3+4);
+    assert(S.query(0, 0, 2) == 1+2);
 }

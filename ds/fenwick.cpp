@@ -12,12 +12,12 @@ struct fenwick {
     vl T;
 
     fenwick(){}
-    fenwick(int N, const vl &V){
-        init(N, V);
+    fenwick(int n, const vl &V){
+        init(n, V);
     }
 
-    void init(int N, const vl &V){
-        this->N = N;
+    void init(int n, const vl &V){
+        N = n;
         T.resize(N+1);
         forall(i, 0, N) // questa e' O(NlogN); si puo' fare in O(N) calcolandosi le somme prefisse di V
             add(i+1, V[i]);
