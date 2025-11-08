@@ -74,9 +74,9 @@ struct psegment {
         roots.push_back(root);
     }
 
-    ll query(int i, int tl, int tr, int l, int r){
+    ll query(int i, int tl, int tr, int l, int r){ // [l, r]
         if(l>tr || r<tl) return IDENTITY;
-        if(l<=tl && r>=tr) return T[i].val;
+        if(l<=tl && tr<=r) return T[i].val;
         
         int tm = (tl+tr)/2;
         return query(T[i].l, tl, tm, l, r) + query(T[i].r, tm+1, tr, l, r);

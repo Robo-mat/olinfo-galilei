@@ -7,6 +7,7 @@ using namespace std;
 using ll = long long;
 using vl = vector<ll>;
 
+const ll IDENTITY = 0;
 
 struct segment {
     int N;
@@ -19,7 +20,7 @@ struct segment {
 
     void init(int n, const vl &V) {
         N = n;
-        T.resize(2*N);
+        T.assign(2*N, IDENTITY);
 
         forall(i, 0, N)
             T[N+i] = V[i];
@@ -35,7 +36,7 @@ struct segment {
             T[i/2] = T[i] + T[i^1];
     }
 
-    ll query(int l, int r){
+    ll query(int l, int r){ // [l, r)
         ll res = 0;
         l += N, r += N;
         for (; l < r; l/=2, r/=2) {

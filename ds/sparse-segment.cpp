@@ -67,7 +67,7 @@ struct ssegment {
         upd(0, 0, N2-1, p, val);
     }
 
-    ll query(int i, ll tl, ll tr, ll l, ll r){
+    ll query(int i, ll tl, ll tr, ll l, ll r){ // [l, r]
         if(l>tr || r<tl) return IDENTITY;
         if(l<=tl && tr<=r) return T[i].val;
         
