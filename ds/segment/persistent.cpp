@@ -89,6 +89,30 @@ struct psegment {
     ll query(int l, int r){ // [l, r)
         return query(roots.back(), 0, N2-1, l, r-1);
     }
+
+    vl getvec(int version){
+        vl v(N);
+        int n=0;
+
+        stack<int> S;
+        S.push(roots[version]);
+        while(n<N){
+            int i = S.top();
+            S.pop();
+
+            if(T[i].l==-1){
+                v[n++] = T[i].val;
+            } else {
+                S.push(T[i].r);
+                S.push(T[i].l);
+            }
+        }
+        return v;
+    }
+
+    vl getvec(){
+        return getvec(roots.size()-1);
+    }
 };
 
 int main(){
@@ -101,7 +125,11 @@ int main(){
     assert(S.query(1, 4) == 2+3+4);
 
     S.upd(1, 10);
+    S.upd(4, 0);
 
     assert(S.query(1, 4) == 10+3+4);
     assert(S.query(0, 0, 2) == 1+2);
+
+    vl true_vec = {1,10,3,4,5};
+    assert(S.getvec(1) == true_vec);
 }

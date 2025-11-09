@@ -6,6 +6,7 @@ using namespace std;
 
 using ll = long long;
 using vi = vector<int>;
+using vl = vector<ll>;
 
 int log2(int n){
     return 31 - __builtin_clz(n);
@@ -57,10 +58,6 @@ int phi(int n){
     return res;
 }
 
-int modexp_bigexp(int b, int e, int m){
-    return modexp(b, e % phi(m), m);
-}
-
 int inverse(int x, int m){
     return modexp(x, phi(m)-1, m);
 }
@@ -70,16 +67,16 @@ int inverse_mprime(int x, int m){
 }
 
 vi inverses(int N, const vi &v, int m){
-    vi pref(N), suf(N);
+    vl pref(N), suf(N); // !! long long !!
     pref[0] = suf[N-1] = 1;
 
     forall(i, 0, N-1){
-        pref[i+1] = (pref[i]*v[i])%m;
-        suf[N-i-2] = (suf[N-i-1]*v[N-i-1])%m;
+        pref[i+1] = (pref[i] * v[i])%m;
+        suf[N-i-2] = (suf[N-i-1] * v[N-i-1])%m;
     }
 
     int prod = (pref.back()*v.back())%m;
-    int inv_prod = inverse(prod, m); // o inverse_mprime
+    ll inv_prod = inverse(prod, m); // o inverse_mprime
 
     vi inv(N);
     forall(i, 0, N)

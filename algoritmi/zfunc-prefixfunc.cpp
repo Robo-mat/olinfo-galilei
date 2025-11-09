@@ -50,6 +50,5 @@ int main(){
 
     vi true_pref = {0, 0, 1, 0, 1, 2, 3, 2, 3};
     vi pref = prefix(N, s);
-    
     assert(pref == true_pref);
 }

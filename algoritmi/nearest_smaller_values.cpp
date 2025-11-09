@@ -26,17 +26,18 @@ vi nsv(int N, const vl &V){ // Nearest Smaller Values (sinistra, strettamente mi
     return M;
 }
 
-vi minK(int N, const vl &V, int K){
+vi minK(int N, const vl &V, int K){ // minK[i] = indice del minimo in v[i-K+1 : i]
 
     vi M(N);
     deque<int> D;
 
     forall(i, 0, N){
 
-        while(!D.empty() && D.front() <= i-K)
+        while(!D.empty() && D.front() < i-K+1)
             D.pop_front();
         while(!D.empty() && V[D.back()] >= V[i])
             D.pop_back();
+        
         D.push_back(i);
         M[i] = D.front();
     }
