@@ -49,7 +49,8 @@ struct lsegment {
         
         if(l>tr || r<tl) return;
         if(l<=tl && tr<=r){
-            (tl == tr)? T[i]+=val : L[i] += val;
+            L[i] += val;
+            propagate(i, tl, tr);
             return;
         }
 
@@ -57,7 +58,7 @@ struct lsegment {
         upd(2*i, tl, tm, l, r, val);
         upd(2*i+1, tm+1, tr, l, r, val);
 
-        T[i] = T[2*i]+T[2*i+1];
+        T[i] = T[2*i] + T[2*i+1];
     }
 
     void upd(int l, int r, int val){ // [l, r)
