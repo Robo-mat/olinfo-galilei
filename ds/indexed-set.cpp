@@ -6,12 +6,12 @@ using ll = long long;
 using vi = vector<int>;
 using vl = vector<ll>;
 
-struct ordered_set { // elementi: interi da 0 a N-1
+struct indexed_set { // elementi: interi da 0 a N-1
     int N;
     vi F, S; // F: fenwick, S: set binario
 
-    ordered_set() {};
-    ordered_set(int n) {
+    indexed_set() {};
+    indexed_set(int n) {
         init(n);
     }
 
@@ -80,28 +80,18 @@ struct ordered_set { // elementi: interi da 0 a N-1
 
 struct index_compression {
     int N;
-    const vl &V;
+    vl V;
 
-    vi ord; // ord[i] = posizione nell'array originale dell'i-esimo elemento piu' piccolo
-    unordered_map<ll, int> inv; // inv[n] = posizione di n nell'array ordinato
-
-    index_compression(int N, const vl &V): V(V) {
-        ord.resize(N);
-        
-        iota(ord.begin(), ord.end(), 0);
-        sort(ord.begin(), ord.end(), [&](int a, int b){ return V[a]<V[b]; });
-
-        for(int i=0; i<N; i++)
-            inv[V[ord[i]]] = i;
+    index_compression(int N, const vl &v): V(v) {
+        sort(V.begin(), V.end());
     }
 
-    int get_index(int n){
-        auto it = inv.find(n);
-        return (it==inv.end()? -1:(*it).second);
+    int get_index(ll n){
+        return lower_bound(V.begin(), V.end(), n) - V.begin();
     }
 
-    int get_elem(int i){
-        return V[ord[i]];
+    ll get_elem(int i){
+        return V[i];
     }
 };
 
@@ -112,7 +102,7 @@ int main(){
     int N = 5;
 
     index_compression ic(N, v);
-    ordered_set S(5);
+    indexed_set S(5);
 
     S.insert(ic.get_index(7));
 

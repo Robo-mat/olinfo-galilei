@@ -92,16 +92,16 @@ int main() {
         {3, 5},
         {3, 4},
         {3, 7},
-        {6},
-        {3},
+        {6, 8},
+        {3, 7},
         {},
     };
 
     N = 10;
-    M = 9;
+    M = 10;
 
     vi p;
-    bool b = eulerian_path(p);
+    bool b = eulerian_path(p, 3);
 
     assert(b);
     assert(p.size() == M+1);
