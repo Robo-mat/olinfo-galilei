@@ -8,6 +8,26 @@ using mat = array<ll, 4>;
 
 const ll MOD = 1e9 + 7;
 
+mat base = {0, 1, 1, 1};
+mat id   = {1, 0, 0, 1};
+
+/*
+indici:
+{0,1,2,3}
+   =
+  0 1
+  2 3
+
+base =
+ 0 1
+ 1 1
+
+id = 
+ 1 0
+ 0 1
+*/
+
+
 mat matmul(mat m1, mat m2){
     return {
         (m1[0]*m2[0] + m1[1]*m2[2])%MOD,
@@ -16,9 +36,6 @@ mat matmul(mat m1, mat m2){
         (m1[2]*m2[1] + m1[3]*m2[3])%MOD,
     };
 }
-
-mat base = {0, 1, 1, 1};
-mat id   = {1, 0, 0, 1};
 
 mat matexp(ll e){
     if(e==0) return id;
