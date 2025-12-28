@@ -56,12 +56,12 @@ ll dot(pt a, pt b) {
 }
 
 /*
-perp(a, b) = 1  se a ⊥ b
+perp(a, b) = 1  se ab ⊥ bc (o a=b o b=c)
              0 altrimenti
 */
 
-bool perp(pt a, pt b) {
-    return dot(a, b) == 0;
+bool perp(pt a, pt b, pt c) {
+    return dot(b-a, c-b) == 0;
 }
 
 
@@ -91,6 +91,15 @@ side(p, a, b) = -side(p, b, a)
 
 ll side(pt p, pt a, pt b) {
     return cross(b-a, p-a);
+}
+
+
+/*
+aligned(a, b, c) = 1  se a,b,c allineati
+                   0 altrimenti
+*/
+bool aligned(pt a, pt b, pt c) {
+    return side(a, b, c) == 0;
 }
 
 /*
@@ -142,12 +151,14 @@ int inside(pt p, const vector<pt> &P) { // P[0] == P[N-1] (il primo punto è dup
 
 
 // areaT(T) = 2*(area del triangolo T)
+
 ll areaT(array<pt, 3> T) {
     return abs(cross(T[1]-T[0], T[2]-T[0]));
 }
 
 
 // area(P) = 2*(area del poligono P)
+
 ll area(const vector<pt> &P) {
     ll a = 0;
     for(int i=0; i<P.sz-1; i++)
@@ -158,6 +169,7 @@ ll area(const vector<pt> &P) {
 
 // boundary lattice points
 // blp(P) = #punti a coordinate intere sul perimetro di P
+
 ll blp(const vector<pt> &P) {
     ll bp = 0;
     for(int i=0; i<P.sz-1; i++) {
@@ -170,11 +182,13 @@ ll blp(const vector<pt> &P) {
 // internal lattice points
 // ilp(P) = #punti a coordinate intere all'interno di P (e NON sul perimetro)
 // A = I + B/2 - 1
+
 ll ilp(const vector<pt> &P) {
     return (area(P) - blp(P) + 2)/2;
 }
 
 // controlla la convessità = ogni angolo è nella stessa direzione
+
 bool is_convex(const vector<pt> &P) {
     ll s = side(P[P.sz-2], P[0], P[1]);
     
@@ -191,9 +205,10 @@ bool is_convex(const vector<pt> &P) {
 
 /*
 convex hull
-input: insieme di punti (non è un poligono => NO ripetizione del primo punto)
+input: insieme di punti (non rappresenta un poligono => NO ripetizione del primo punto)
 output: convex hull (è un poligono => ripetizione del primo punto)
 */
+
 vector<pt> convex_hull(vector<pt> &P) {
     sort(P.begin(), P.end(), [&](const pt &a, const pt &b) {
         return (a.x != b.x)? a.x<b.x : a.y<b.y;

@@ -7,10 +7,10 @@ using namespace std;
 using vi = vector<int>;
 using vb = vector<bool>;
 
+int N;
+
 vector<vi> G, Gt;
 vector<set<int>> C;
-
-int N;
 
 pair<vi, int> SCC() {
 
@@ -27,7 +27,14 @@ pair<vi, int> SCC() {
         T.push_back(i);
     };
 
-    forall(i, 0, N) dfs1(dfs1, i);
+    forall(i, 0, N)
+        dfs1(dfs1, i);
+
+    Gt.resize(N);
+    forall(i, 0, N) {
+        for(int c:G[i])
+            Gt[c].push_back(i);
+    }
 
     vi scc(N);
     int ncc = 0;
@@ -47,9 +54,7 @@ pair<vi, int> SCC() {
     int j;
     for(int i=N-1; i>=0; i--){
         j = T[i];
-
         if(V[j]) continue;
-
         dfs2(dfs2, j);
         ncc++;
     }
@@ -69,14 +74,6 @@ void buildC(int ncc, const vi &scc) {
     }
 }
 
-void buildT() {
-    Gt.resize(N);
-    forall(i, 0, N) {
-        for(int c:G[i])
-            Gt[c].push_back(i);
-    }
-}
-
 int main() {
 
     N = 7;
@@ -89,8 +86,6 @@ int main() {
         {4},
         {},
     };
-
-    buildT();
 
     auto [scc, ncc] = SCC();
 

@@ -8,39 +8,39 @@ vector<vi> G;
 int N;
 
 pair<vi, int> SCC(){
-    vi H(N, -1), scc(N, -1);
+    vi low(N, -1), scc(N, -1);
     stack<int> S;
-    vector<bool> P(N);
+    vector<bool> inS(N);
 
     int ncc = 0;
     int idx = 0;
     auto dfs = [&](auto dfs, int n) -> void {
 
-        H[n] = idx++;
-        int myidx = H[n];
+        int myidx = idx++;
+        low[n] = myidx;
 
-        P[n] = 1;
+        inS[n] = 1;
         S.push(n);
 
         for(int c:G[n]){
-            if(H[c] == -1){
+            if(low[c] == -1){
                 dfs(dfs, c);
-                H[n] = min(H[n], H[c]);
-            } else if(P[c]){
-                H[n] = min(H[n], H[c]);
+                low[n] = min(low[n], low[c]);
+            } else if(inS[c]){
+                low[n] = min(low[n], low[c]);
             }
         }
 
-        if(H[n] == myidx){
+        if(low[n] == myidx){
             
             while(S.top()!=n){
                 scc[S.top()] = ncc;
-                P[S.top()] = 0;
+                inS[S.top()] = 0;
                 S.pop();
             }
             
             scc[n] = ncc;
-            P[n] = 0;
+            inS[n] = 0;
             S.pop();
             ncc++;
         }
@@ -49,7 +49,7 @@ pair<vi, int> SCC(){
     };
 
     for(int i=0; i<N; i++)
-        if(H[i]==-1) dfs(dfs, i);
+        if(low[i] == -1) dfs(dfs, i);
     
     return {scc, ncc};
 }
