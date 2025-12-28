@@ -58,12 +58,8 @@ int phi(int n){
     return res;
 }
 
-int inverse(int x, int m){
-    return modexp(x, phi(m)-1, m);
-}
-
-int inverse_mprime(int x, int m){
-    return modexp(x, m-2, m);
+int inverse(int x, int m, int phi_m){
+    return modexp(x, phi_m-1, m);
 }
 
 vi inverses(int N, const vi &v, int m){
@@ -75,8 +71,10 @@ vi inverses(int N, const vi &v, int m){
         suf[N-i-2] = (suf[N-i-1] * v[N-i-1])%m;
     }
 
-    int prod = (pref.back()*v.back())%m;
-    ll inv_prod = inverse(prod, m); // o inverse_mprime
+    int phi_m = phi(m); // o m-1 se m è sempre primo
+
+    int prod = (pref.back() * v.back())%m;
+    ll inv_prod = inverse(prod, m, phi_m);
 
     vi inv(N);
     forall(i, 0, N)

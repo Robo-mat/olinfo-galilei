@@ -86,9 +86,9 @@ int main() {
         {var(0, 0), var(3, 0)},
     };
 
-    tie(ret, ass) = solve_2SAT(V1, C1); // x0 = 0, x1 = 0, x2 = 1, x3 = 1
+    tie(ret, ass) = solve_2SAT(V1, C1);
 
-    assert(ret);
+    assert(ret); // x0 = 0, x1 = 0, x2 = 1, x3 = 1
     
     forall(i, 0, V1)
         cout<<"x"<<i<<" = "<<ass[i]<<"\n";
@@ -107,7 +107,7 @@ int main() {
         {var(0, 1), var(2, 1)},
     };
 
-    tie(ret, ass) = solve_2SAT(V2, C2); // impossibile
+    tie(ret, ass) = solve_2SAT(V2, C2);
 
-    assert(!ret);
+    assert(!ret); // impossibile
 }

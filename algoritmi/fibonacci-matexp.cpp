@@ -51,6 +51,6 @@ ll fib(ll n){
 }
 
 int main(){
-    ll n = 1029203932302; // 0-based: fib(0) = 1, fib(1) = 1, fib(2) = 2,...
+    ll n = 1028470923384701; // 0-based: fib(0) = 1, fib(1) = 1, fib(2) = 2,...
     println("fib(n) {}", fib(n));
 }

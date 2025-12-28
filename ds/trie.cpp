@@ -21,7 +21,7 @@ struct trie {
     void add(const string &s){
         int i = 0, x;
         for(char c:s){
-            x = c-'a';
+            x = c - 'a';
 
             if(T[i].n[x] == -1){
                 T[i].n[x] = T.size();

@@ -12,28 +12,10 @@ using all = array<ll, 2>;
 using vi = vector<int>;
 using vl = vector<ll>;
 
-using vvi = vector<vi>;
-using vvl = vector<vl>;
-
-#define pb push_back
-
-// grafi (liste di adiacenza)
-using graph = vvi; // non pesato
-using wgraph = vector<vector<all>>;  // pesato
-
-// unordered
-#define uset unordered_set
-#define umap unordered_map
-
-// geometria
-using point = complex<ll>; // ll, int, float, double, ...
-using poly = vector<point>;
-#define x real()
-#define y imag()
+#define sz(x) (int)(x).size()
 
 // ciclo for
 #define  forall(i, s, e) for(int i=(s); i<(e); i++)
-#define rforall(i, s, e) for(int i=(s); i>(e); i--)
 
 // iteratori
 #define range(v) (v).begin(), (v).end()
@@ -42,6 +24,15 @@ using poly = vector<point>;
 const int INF   = INT_MAX;
 const ll  LLINF = LLONG_MAX;
 
+// ds unordered
+#define uset unordered_set
+#define umap unordered_map
+
+// geometria
+using pt = complex<ll>;
+using poly = vector<pt>;
+#define x real()
+#define y imag()
 
 int main(){
 
