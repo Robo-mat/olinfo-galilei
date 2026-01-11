@@ -46,9 +46,9 @@ struct ssegment {
         }
     }
 
-    void upd(int i, ll tl, ll tr, ll p, ll val){
+    void upd(int i, ll tl, ll tr, ll p, ll x){
         if(tl == tr){
-            T[i].val = val;
+            T[i].val = x;
             return;
         }
 
@@ -56,9 +56,9 @@ struct ssegment {
 
         ll tm = (tl + tr)/2;
         if(p <= tm)
-            upd(T[i].l, tl, tm, p, val);
+            upd(T[i].l, tl, tm, p, x);
         else
-            upd(T[i].r, tm+1, tr, p, val);
+            upd(T[i].r, tm+1, tr, p, x);
         
         T[i].upd(T);
     }

@@ -49,9 +49,9 @@ struct psegment {
         }
     }
 
-    int upd(int i, int tl, int tr, int p, ll val){
+    int upd(int i, int tl, int tr, int p, ll x){
         if(tl == tr){
-            T.emplace_back(-1, -1, val);
+            T.emplace_back(-1, -1, x);
             return T.size()-1;
         }
 
@@ -59,18 +59,18 @@ struct psegment {
         
         int nl=T[i].l, nr=T[i].r; // new l, new r
 
-        if(p<=tm)
-            nl = upd(T[i].l, tl, tm, p, val);
+        if(p <= tm)
+            nl = upd(T[i].l, tl, tm, p, x);
         else
-            nr = upd(T[i].r, tm+1, tr, p, val);
+            nr = upd(T[i].r, tm+1, tr, p, x);
         
         T.emplace_back(nl, nr, 0LL);
         T.back().upd(T);
         return T.size()-1;
     }
 
-    void upd(int p, ll val){
-        int root = upd(roots.back(), 0, N2-1, p, val);
+    void upd(int p, ll x){
+        int root = upd(roots.back(), 0, N2-1, p, x);
         roots.push_back(root);
     }
 

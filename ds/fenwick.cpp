@@ -12,18 +12,21 @@ struct fenwick {
     vl T;
 
     fenwick(){}
-    fenwick(int n, const vl &V){
-        init(n, V);
+    fenwick(int n) { init(n); }
+    fenwick(int n, const vl &V){ init(n, V); }
+
+    void init(int n) {
+        N = n;
+        T.resize(N+1);
     }
 
     void init(int n, const vl &V){
-        N = n;
-        T.resize(N+1);
+        init(n);
         forall(i, 0, N) // questa e' O(NlogN); si puo' fare in O(N) calcolandosi le somme prefisse di V
-            add(i+1, V[i]);
+            add(i, V[i]);
     }
 
-    ll sum(int i){ // 1-based
+    ll sum(int i){ // [0, i)
         ll s = 0;
         while(i>0){
             s += T[i];
@@ -32,13 +35,14 @@ struct fenwick {
         return s;
     }
 
-    ll sum(int l, int r){ // 1-based
-        return sum(r-1) - sum(l-1);
+    ll sum(int l, int r){ // [l, r)
+        return sum(r) - sum(l);
     }
 
-    void add(int i, ll val){ // 1-based
+    void add(int i, ll x){
+        i++;
         while(i <= N){
-            T[i] += val;
+            T[i] += x;
             i += i&(-i);
         }
     }
@@ -50,9 +54,10 @@ int main(){
     vl v = {1,2,3,4,5};
 
     fenwick F(N, v);
-    assert(F.sum(3) == 1+2+3);
-    assert(F.sum(2, 5) == 2+3+4);
 
-    F.add(5, 4);
-    assert(F.sum(1, 6) == 1+2+3+4+9);
+    assert(F.sum(3) == 1+2+3);
+    assert(F.sum(1, 4) == 2+3+4);
+
+    F.add(4, 4);
+    assert(F.sum(0, 5) == 1+2+3+4+9);
 }

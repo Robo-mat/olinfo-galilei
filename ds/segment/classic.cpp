@@ -30,9 +30,9 @@ struct segment {
             T[i] = T[2*i] + T[2*i+1];
     }
 
-    void upd(int p, ll val){
+    void upd(int p, ll x){
         p += N2;
-        T[p] = val;
+        T[p] = x;
         while(p>1){
             p/=2;
             T[p] = T[2*p] + T[2*p+1];

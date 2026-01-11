@@ -62,7 +62,7 @@ pair<vi, int> SCC() {
     return {scc, ncc};
 }
 
-void buildC(int ncc, const vi &scc) {
+void buildC(const vi &scc, int ncc) {
 
     C.resize(ncc);
 
@@ -94,5 +94,5 @@ int main() {
     assert(scc[4] == scc[5] && scc[4] != scc[0]);
     assert(scc[6] != scc[4] && scc[6] != scc[0]);
 
-    buildC(ncc, scc);
+    buildC(scc, ncc);
 }

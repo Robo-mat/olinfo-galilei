@@ -8,6 +8,8 @@ using ll = long long;
 using vi = vector<int>;
 using vl = vector<ll>;
 
+constexpr ll MOD = 1e9 + 7;
+
 int log2(int n){
     return 31 - __builtin_clz(n);
 }
@@ -22,22 +24,12 @@ int gcd(int a, int b){
     return gcd(b, a%b);
 }
 
-int modexp(int b, int e, int m){
 
-    if(e == 0) return 1;
-
-    int res = modexp(b, e/2, m);
-    res = (res*res)%m;
-
-    if(e%2) res = (res * (b%m)) % m;
-    return res;
-}
-
-vi divisors(int n){
+vl divisors(ll n){
     if(n==1) return {1};
-    vi D = {1, n};
+    vl D = {1, n};
 
-    for(int i=2; i*i <= n; i++){
+    for(ll i=2; i*i <= n; i++){
         if(n%i == 0){
             D.push_back(i);
             if(i*i!=n) D.push_back(n/i);
@@ -58,42 +50,103 @@ int phi(int n){
     return res;
 }
 
-int inverse(int x, int m, int phi_m){
-    return modexp(x, phi_m-1, m);
+
+ll modexp(ll b, ll e){
+    if(e == 0) return 1;
+    ll res = modexp(b, e/2);
+    res = (res*res) % MOD;
+    if(e%2) res = (res * b) % MOD;
+    return res;
 }
 
-vi inverses(int N, const vi &v, int m){
-    vl pref(N), suf(N); // !! long long !!
+ll inverse(ll x) {
+    return modexp(x, MOD-2);
+}
+
+vl inverses(int N, const vl &v){
+    vl pref(N), suf(N);
     pref[0] = suf[N-1] = 1;
 
-    forall(i, 0, N-1){
-        pref[i+1] = (pref[i] * v[i])%m;
-        suf[N-i-2] = (suf[N-i-1] * v[N-i-1])%m;
+    forall(i, 1, N){
+        pref[i] = (pref[i-1] * v[i-1]) % MOD;
+        suf[N-1-i] = (suf[N-i] * v[N-i]) % MOD;
     }
 
-    int phi_m = phi(m); // o m-1 se m è sempre primo
+    ll prod = (pref[N-1] * v[N-1]) % MOD;
+    ll inv_prod = inverse(prod);
 
-    int prod = (pref.back() * v.back())%m;
-    ll inv_prod = inverse(prod, m, phi_m);
-
-    vi inv(N);
+    vl inv(N);
     forall(i, 0, N)
-        inv[i] = ((pref[i]*suf[i])%m * inv_prod)%m;
+        inv[i] = (((pref[i]*suf[i]) % MOD) * inv_prod) % MOD;
 
     return inv;
+}
+
+
+vl fact, inv_fact;
+
+void factorials(int N) { // calcola i fattoriali (e gli inversi) fino ad N, utili per i binomiali, catalan...
+
+    fact.resize(N+1);
+    inv_fact.resize(N+1);
+
+    fact[0] = 1;
+    forall(i, 1, N+1)
+        fact[i] = (fact[i-1] * i) % MOD;
+
+    inv_fact[N] = modexp(fact[N], MOD-2);
+    
+    for(int i=N-1; i>=0; i--)
+        inv_fact[i] = (inv_fact[i+1] * (i+1)) % MOD;
+}
+
+
+ll binomial(int n, int k) {
+    if(k>n)return 0;
+    return (((fact[n] * inv_fact[k]) % MOD) * inv_fact[n-k]) % MOD;
+}
+
+ll fast_inverse(int i) {
+    return (inv_fact[i] * fact[i-1]) % MOD;
+}
+
+ll catalan(int n) { // C(n) = binomial(2*n, n) / (n+1) = (2*n)! / (n! * (n+1)!)
+    return (((fact[2*n] * inv_fact[n]) % MOD) * inv_fact[n+1]) % MOD;
 }
 
 int main(){
 
     assert(gcd(24, 18) == 6);
+    assert(gcd(8, 13) == 1);
 
-    int n = 2*2*2*2 * 3*3 * 17*17;
+
+    ll n = 24;
+    vl div = divisors(n);
+    for(ll d:div)
+        assert(n%d == 0);
+    
+
+    n = 2*2*2*2 * 3*3 * 17*17;
     assert(phi(n) == 2*2*2 * 3*2 * 16*17);
+    assert(phi(7) == 6);
 
-    int p = 7;
-    assert(phi(p) == p-1);
 
-    vi v = { 2, 3, 4 };
-    vi inv = inverses(3, v, p);
-    assert((inv[0] == 4) && (inv[1] == 5) && (inv[2] == 2));
+
+    vl v = {2, 3, 4};
+    vl inv = inverses(3, v);
+    forall(i, 0, 3)
+        assert((v[i] * inv[i])%MOD == 1);
+    
+    
+    factorials(10);
+
+    forall(i, 1, 11)
+        assert((fact[i] * inv_fact[i])%MOD == 1);
+
+    assert(binomial(9, 3) == 84);
+    assert(binomial(10, 4) == binomial(10, 6));
+    
+    assert((9 * fast_inverse(9)) % MOD == 1);
+    
+    assert(catalan(4) == 14);
 }

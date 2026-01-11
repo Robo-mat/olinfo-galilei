@@ -44,29 +44,29 @@ struct lsegment {
         L[i] = 0;
     }
 
-    void upd(int i, int tl, int tr, int l, int r, ll val){ // [l, r]
+    void upd(int i, int tl, int tr, int l, int r, ll x){ // [l, r]
         propagate(i, tl, tr);
         
         if(l>tr || r<tl) return;
         if(l<=tl && tr<=r){
-            L[i] += val;
+            L[i] += x;
             propagate(i, tl, tr);
             return;
         }
 
         int tm = (tl+tr)/2;
-        upd(2*i, tl, tm, l, r, val);
-        upd(2*i+1, tm+1, tr, l, r, val);
+        upd(2*i, tl, tm, l, r, x);
+        upd(2*i+1, tm+1, tr, l, r, x);
 
         T[i] = T[2*i] + T[2*i+1];
     }
 
-    void upd(int l, int r, int val){ // [l, r)
-        upd(1, 0, N2-1, l, r-1, val);
+    void upd(int l, int r, ll x){ // [l, r)
+        upd(1, 0, N2-1, l, r-1, x);
     }
 
-    void upd(int p, int val){
-        upd(1, 0, N2-1, p, p, val);
+    void upd(int p, ll x){
+        upd(1, 0, N2-1, p, p, x);
     }
 
     ll query(int i, int tl, int tr, int l, int r){ // [l, r]
