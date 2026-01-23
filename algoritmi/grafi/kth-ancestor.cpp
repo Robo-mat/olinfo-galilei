@@ -13,12 +13,12 @@ int log2(int n) {
     return 31 - __builtin_clz(n);
 }
 
-struct lca {
+struct binary_lifting {
     int N;
     vector<vi> ST; // sparse table
 
-    lca() {}
-    lca(int n, const vi &P) {
+    binary_lifting() {}
+    binary_lifting(int n, const vi &P) {
         init(n, P);
     }
 
@@ -76,7 +76,7 @@ int main() {
     vi P(N);
     dfs(P, 0, -1); // P[0] puo' essere 1 o -1
 
-    lca BL(N, P);
+    binary_lifting BL(N, P);
 
     assert(BL.kth_ancestor(6, 3) == 0);
     assert(BL.kth_ancestor(6, 4) == -1);

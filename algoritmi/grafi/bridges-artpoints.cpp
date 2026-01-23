@@ -94,10 +94,7 @@ vi find_artpoints() {
     };
 
     dfs(dfs, 0, -1);
-
-    /* println("{}", tin);
-    println("{}", low); */
-
+    
     return A;
 }
 

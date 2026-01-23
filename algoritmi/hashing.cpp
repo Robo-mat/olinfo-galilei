@@ -26,7 +26,7 @@ struct strhash {
         }
     }
 
-    ll gethash(int l, int len){ // [l, r)
+    ll gethash(int l, int len){ // [l, l+len)
         return (hash[l+len] - hash[l] + M) % M;
     }
 

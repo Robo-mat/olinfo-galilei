@@ -56,6 +56,47 @@ struct DSU2 { // versione modificata: aggiunge size() e merge con controllo
 };
 
 
+struct dsu_rollback {
+    struct edit {
+        int a, ra, b, rb;
+    };
+
+    int N;
+    vi R;
+    stack<edit> E;
+
+    dsu_rollback(int N) {
+        R.resize(N, -1);
+    };
+
+    int find(int i) {
+        return R[i]<0? i : find(R[i]); // a quanto pare è meglio non fare path compression
+    }
+
+    void merge(int a, int b) {
+        a = find(a);
+        b = find(b);
+
+        if(a == b) {
+            E.emplace(-1, -1, -1, -1);
+            return;
+        }
+
+        if(R[a] > R[b]) swap(a, b);
+
+        E.emplace(a, R[a], b, R[b]);
+
+        R[a] += R[b];
+        R[b] = a;
+    }
+
+    void rollback() {
+        auto [a, ra, b, rb] = E.top();
+        R[a] = ra, R[b] = rb;
+    }
+};
+
+
 struct edge {
     int s, e;
     ll w;

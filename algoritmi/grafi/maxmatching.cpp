@@ -89,9 +89,8 @@ int main() {
     
     auto [mcnt, M] = kuhn(C, cnt <= N/2);
 
-    forall(i, 0, N) {
+    forall(i, 0, N)
         cout<<i<<" "<<M[i]<<" "<<C[i]<<"\n";
-    }
 
     assert(mcnt == 3);
     assert(M[0] == 1 && M[1] == 0);
