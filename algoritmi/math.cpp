@@ -10,12 +10,14 @@ using vl = vector<ll>;
 
 constexpr ll MOD = 1e9 + 7;
 
-int log2(int n){
-    return 31 - __builtin_clz(n);
-}
+/****** funzioni varie ******/
+
+#define ctz __builtin_ctzll
+#define clz __builtin_clzll
+#define popcnt __builtin_popcountll
 
 int log2(ll n){
-    return 63 - __builtin_clzll(n);
+    return 63 - clz(n);
 }
 
 int gcd(int a, int b){
@@ -50,6 +52,7 @@ int phi(int n){
     return res;
 }
 
+/** algebra modulare 1: esponenziazione ed inversi modulari **/
 
 ll modexp(ll b, ll e){
     if(e == 0) return 1;
@@ -82,11 +85,55 @@ vl inverses(int N, const vl &v){
     return inv;
 }
 
+/** algebra modulare 2: test di primalità **/
+
+
+ll modexp(ll b, ll e, ll m) {
+    if(e == 0) return 1;
+    ll res = modexp(b, e/2, m);
+    res = (res * res) % m;
+    if(e%2) res = (res * b) % m;
+    return res;
+}
+
+const ll bases[3] = {2, 7, 61};
+
+bool isprime(ll n) { // valido per valori < 2^32
+    
+    if(n%2==0 || n%3==0 || n%5==0)
+        return 0;
+
+    ll h = n-1;
+    
+    int k = ctz(h);
+    h >>= k;
+    
+    ll x;
+
+    for(ll b:bases) {
+        if(n == b) return 1;
+
+        x = modexp(b, h, n);
+
+        if((x == 1) || (x == n-1)) continue;
+
+        for(int j=1; j<k; j++) {
+            x = (x*x) % n;
+
+            if((x == 1) || (x == n-1)) break;
+        }
+
+        if(x != n-1) return 0;
+    }
+
+    return 1;
+}
+
+/** algebra modulare 3: fattoriali e binomiali **/
 
 vl fact, inv_fact;
 
-void factorials(int N) { // calcola i fattoriali (e gli inversi) fino ad N, utili per i binomiali, catalan...
-
+void factorials(int N) { // calcola i fattoriali (e gli inversi) fino ad N: utili per i binomiali, catalan,...
     fact.resize(N+1);
     inv_fact.resize(N+1);
 
@@ -110,7 +157,7 @@ ll fast_inverse(int i) {
     return (inv_fact[i] * fact[i-1]) % MOD;
 }
 
-ll catalan(int n) { // C(n) = binomial(2*n, n) / (n+1) = (2*n)! / (n! * (n+1)!)
+ll catalan(int n) { // catalan(n) = binomial(2n, n) / (n+1) = (2n)! / (n! (n+1)!)
     return (((fact[2*n] * inv_fact[n]) % MOD) * inv_fact[n+1]) % MOD;
 }
 
@@ -149,4 +196,12 @@ int main(){
     assert((9 * fast_inverse(9)) % MOD == 1);
     
     assert(catalan(4) == 14);
+
+    assert(isprime(MOD));
+    assert(isprime(1e9+9));
+    
+    assert(!isprime(1231440234));
+    
+    assert(isprime(61));
+    assert(!isprime(14));
 }

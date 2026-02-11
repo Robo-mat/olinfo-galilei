@@ -113,4 +113,4 @@ int main() {
 
     assert(LCA.query(2, 4) == 0);
     assert(LCA.query(1, 7) == 1);
-} 
+}

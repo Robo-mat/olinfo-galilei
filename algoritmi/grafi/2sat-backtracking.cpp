@@ -12,6 +12,7 @@ using clause = array<int, 2>;
 
 pair<bool, vb> solve_2SAT(int V, const vector<clause> &C) { // V = numero di variabili
     
+    // 1. grafo
     vector<vi> G(2*V);
 
     for(auto [v1, v2]:C) {
@@ -26,6 +27,7 @@ pair<bool, vb> solve_2SAT(int V, const vector<clause> &C) { // V = numero di var
         return (S[i] != -1) && (ass[S[i]/2] == (S[i]&1)); // nodo già visitato e start affidabile
     };
 
+    // 2. dfs
     auto dfs = [&](auto dfs, int v, int s) -> bool {
         
         if(locked(v/2))
@@ -43,10 +45,14 @@ pair<bool, vb> solve_2SAT(int V, const vector<clause> &C) { // V = numero di var
     };
 
     forall(i, 0, V) {
+        if(locked(i)) continue; // già a posto
+
+        ass[i] = 0;
         bool res = dfs(dfs, 2*i, 2*i); // provo i = false
+
         if(res) continue; // no contraddizioni, a posto
 
-        ass[i] = 1; // IMPORTANTE (altrimenti la dfs sotto fallisce subito)
+        ass[i] = 1;
         res = dfs(dfs, 2*i+1, 2*i+1); // provo i = true
         
         if(!res) // doppio fallimento, impossibile
