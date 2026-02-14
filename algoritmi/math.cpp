@@ -101,7 +101,7 @@ const ll bases[3] = {2, 7, 61};
 bool isprime(ll n) { // valido per valori < 2^32
     
     if(n%2==0 || n%3==0 || n%5==0)
-        return 0;
+        return (n==2) || (n==3) || (n==5);
 
     ll h = n-1;
     
@@ -197,7 +197,7 @@ int main(){
     
     assert(catalan(4) == 14);
 
-    assert(isprime(MOD));
+    assert(isprime(1e9+7));
     assert(isprime(1e9+9));
     
     assert(!isprime(1231440234));
