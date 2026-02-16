@@ -14,7 +14,7 @@ struct DSU {
     }
 
     int find(int v){
-        return (R[v] == v)? v:R[v]=find(R[v]);
+        return (R[v] == v)? v : R[v]=find(R[v]);
     }
 
     bool merge(int a, int b){
@@ -26,20 +26,21 @@ struct DSU {
     }
 };
 
-struct DSU2 { // versione modificata: aggiunge size() e merge con controllo
+struct DSU2 { // versione modificata: union by size
     int N;
-    vi T; // T[i] e' il parent se i non e' radice altrimenti il negativo del numero di elementi nell'albero
-
+    vi R; // R[i] è il parent se i non è radice altrimenti il negativo del numero di elementi nell'albero
+          // se R[i] è negativo allora i è radice
+    
     DSU2(int N): N(N) {
-        T.assign(N, -1);
+        R.assign(N, -1);
     }
 
     int find(int v){
-        return (T[v]<0)? v : T[v]=find(T[v]);
+        return (R[v]<0)? v : R[v]=find(R[v]);
     }
 
     int size(int v){
-        return -T[find(v)];
+        return -R[find(v)];
     }
 
     bool merge(int a, int b){
@@ -47,16 +48,16 @@ struct DSU2 { // versione modificata: aggiunge size() e merge con controllo
         b = find(b);
         if(a == b) return 0;
 
-        if(T[a] > T[b]) swap(a, b); // if(size(a) < size(b))
+        if(R[a] > R[b]) swap(a, b); // if(size(a) < size(b))
 
-        T[a] += T[b];
-        T[b] = a;
+        R[a] += R[b];
+        R[b] = a;
         return 1;
     }
 };
 
 
-struct dsu_rollback {
+struct dsu_rollback { // aggiunge rollback tenendo uno stack di modifiche
     struct edit {
         int a, ra, b, rb;
     };
@@ -70,7 +71,7 @@ struct dsu_rollback {
     };
 
     int find(int i) {
-        return R[i]<0? i : find(R[i]); // a quanto pare è meglio non fare path compression
+        return R[i]<0? i : find(R[i]); // fare path compression è scomodo
     }
 
     void merge(int a, int b) {
@@ -92,19 +93,13 @@ struct dsu_rollback {
 
     void rollback() {
         auto [a, ra, b, rb] = E.top();
+        if(a == -1) return;
         R[a] = ra, R[b] = rb;
     }
 };
 
 
-struct edge {
-    int s, e;
-    ll w;
-
-    bool operator<(const edge &other) const {
-        return w < other.w;
-    }
-};
+using edge = array<ll, 3>; // {w, a, b}
 
 pair<vi, ll> kruskal(int N, int M, vector<edge> &E){
 
@@ -116,9 +111,10 @@ pair<vi, ll> kruskal(int N, int M, vector<edge> &E){
     ll sum = 0;
 
     for(int i=0; i<M; i++){
-        if(dsu.merge(E[i].s, E[i].e)){
+        auto [w, a, b] = E[i];
+        if(dsu.merge(a, b)){
             res.push_back(i);
-            sum += E[i].w;
+            sum += w;
         }
     }
     
@@ -137,7 +133,7 @@ int main(){
     assert(dsu.find(1) == dsu.find(3));
 
     int M = 5;
-    vector<edge> E = { {0, 1, 2}, {1, 2, 1}, {2, 3, 1}, {3, 4, 1}, {4, 0, 1} };
+    vector<edge> E = { {2, 0, 1}, {1, 1, 2}, {1, 2, 3}, {1, 3, 4}, {1, 4, 0} }; // {w, a, b}
 
     auto [res, sum] = kruskal(N, M, E);
     assert(res.size() == N-1 && sum == 4);

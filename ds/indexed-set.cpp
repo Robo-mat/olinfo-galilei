@@ -8,7 +8,7 @@ using vl = vector<ll>;
 
 struct indexed_set { // elementi: interi da 0 a N-1
     int N;
-    vi F, S; // F: fenwick, S: set binario
+    vi F, S; // F: fenwick, S: valori effettivi
 
     indexed_set() {};
     indexed_set(int n) {

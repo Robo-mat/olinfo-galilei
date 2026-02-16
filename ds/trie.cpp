@@ -2,16 +2,16 @@
 
 using namespace std;
 
-struct node {
-    bool flag;
-    array<int, 26> n;
-
-    node() {
-        n.fill(-1);
-    }
-};
-
 struct trie {
+    struct node {
+        bool flag;
+        array<int, 26> n;
+
+        node() {
+            n.fill(-1);
+        }
+    };
+
     vector<node> T;
 
     trie() {
