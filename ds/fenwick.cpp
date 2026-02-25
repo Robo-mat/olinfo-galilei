@@ -1,3 +1,14 @@
+/*
+Fenwick tree (o binary indexed tree o BIT): simile ad un segment, più limitato ma più semplice
+
+teoria:
+ - https://training.olinfo.it/cph.pdf#page=96
+ - https://cp-algorithms.com/data_structures/fenwick.html (va più in dettaglio)
+
+problemi:
+ - vedi segment/classic.cpp
+*/
+
 #include <bits/stdc++.h>
 
 #define forall(i, s, e) for(int i=(s); i<(e); i++)

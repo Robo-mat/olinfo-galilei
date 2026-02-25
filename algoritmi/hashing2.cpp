@@ -1,3 +1,10 @@
+/*
+Versione più versatile di hashing.cpp
+
+H(s) = sum( s[i] * p ^ (len(s) - i - 1) )
+H[l..r) = H[0..r) - H[0..l) * p ^ (r-l)
+*/
+
 #include <bits/stdc++.h>
 
 using namespace std;

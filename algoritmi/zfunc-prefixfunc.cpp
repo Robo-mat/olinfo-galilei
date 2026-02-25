@@ -1,3 +1,13 @@
+/*
+funzione Z e prefix
+
+teoria:
+ - pdf di Carlin, pag. 6 (prefix), 13 (Z)
+
+problemi:
+ - nessuno, usa hashing
+*/
+
 #include <bits/stdc++.h>
 
 using namespace std;

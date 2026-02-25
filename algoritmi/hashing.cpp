@@ -1,3 +1,17 @@
+/*
+Hashing di una stringa e pattern matching
+Per una versione leggermente più semplice e decisamente più versatile vedere hashing2.cpp
+
+teoria:
+ - pdf di Carlin, pag. 9
+ - https://training.olinfo.it/cph.pdf#page=255
+
+problemi:
+ - https://training.olinfo.it/task/ois_periodicwords
+ - https://training.olinfo.it/task/ois_casino
+ - https://training.olinfo.it/task/ois_carry
+*/
+
 #include <bits/stdc++.h>
 
 using namespace std;

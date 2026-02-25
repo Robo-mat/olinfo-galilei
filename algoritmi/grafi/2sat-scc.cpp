@@ -1,3 +1,15 @@
+/*
+2SAT con l'algoritmo classico (SCC)
+
+teoria:
+ - https://training.olinfo.it/cph.pdf#page=170
+ - per SCC vedi il file apposito
+
+problemi:
+ - https://cses.fi/problemset/task/3312
+ - https://training.olinfo.it/task/ois_textpieces (probabilmente si può fare senza)
+*/
+
 #include <bits/stdc++.h>
 
 #define forall(i, s, e) for(int i=(s); i<(e); i++)

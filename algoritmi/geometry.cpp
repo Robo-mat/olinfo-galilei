@@ -1,3 +1,15 @@
+/*
+Funzioni varie di geometria: vettori, area di un poligono,
+point in polygon, convex hull,...
+
+teoria:
+ - https://wiki.olinfo.it/2024/geocomp.pdf
+
+problemi:
+ - https://training.olinfo.it/task/triangoli
+ - https://cses.fi/problemset/task/2193 (e altri dalla sezione geometria di cses)
+*/
+
 #include <bits/stdc++.h>
 
 using namespace std;

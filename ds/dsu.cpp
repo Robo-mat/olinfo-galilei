@@ -1,3 +1,19 @@
+/*
+DSU, DSU con rollback, MST (algoritmo di Kruskal)
+
+teoria:
+ - https://training.olinfo.it/cph.pdf#page=151 (Kruskal)
+ - https://training.olinfo.it/cph.pdf#page=155 (DSU)
+ - https://cp-algorithms.com/data_structures/disjoint_set_union.html
+
+problemi:
+ - https://training.olinfo.it/task/connessioni
+ - https://training.olinfo.it/task/ois_vapoare
+ - https://training.olinfo.it/task/sortilegio_torneo
+ - https://training.olinfo.it/task/ois_funnygraph
+ - https://training.olinfo.it/task/preoii_grandistazioni
+*/
+
 #include <bits/stdc++.h>
 
 using namespace std;

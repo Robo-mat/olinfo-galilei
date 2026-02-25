@@ -1,3 +1,15 @@
+/*
+Segment tree con lazy propagation: supporta range update e query
+
+teoria:
+ - pdf di Carlin, pag. 24
+ - https://training.olinfo.it/cph.pdf#page=268
+
+problemi:
+ - https://cses.fi/problemset/task/1735
+ - https://training.olinfo.it/task/segtree
+*/
+
 #include <bits/stdc++.h>
 
 using namespace std;

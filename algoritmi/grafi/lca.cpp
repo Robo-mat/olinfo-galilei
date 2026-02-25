@@ -1,3 +1,16 @@
+/*
+LCA (Lowes Common Cncestor): dati due nodi a,b di un albero,
+trova il nodo con profondità massima che è antenato sia di a che di b
+
+teoria:
+ - https://training.olinfo.it/cph.pdf#page=177
+
+problemi:
+ - https://cses.fi/problemset/task/1688
+ - https://training.olinfo.it/task/lca
+ - https://training.olinfo.it/task/itacpc_bookcase
+*/
+
 #include <bits/stdc++.h>
 
 #define forall(i, s, e) for(int i=(s); i<(e); i++)
@@ -5,7 +18,7 @@
 using namespace std;
 
 using vi = vector<int>;
-using aii = array<int, 2>;
+using query = array<int, 2>;
 
 vector<vi> G;
 int N;
@@ -17,7 +30,7 @@ int log2(int n) {
 struct lca {
     int N, L2;
     vector<vi> ST; // sparse table
-    vector<aii> T; // T[i] = {tin[i], tout[i]}
+    vector<query> T; // T[i] = {tin[i], tout[i]}
 
     lca() {}
     lca(int n, const vi &P, const vi &E) { // P: parent array, E: euler tour

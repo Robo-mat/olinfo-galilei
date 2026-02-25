@@ -1,3 +1,16 @@
+/*
+Sparse table per query su funzioni associative
+e idempotenti (non reversibili, altrimenti è sufficiente un prefix sum array)
+
+teoria:
+ - pdf di Carlin, pag. 31
+ - https://cp-algorithms.com/data_structures/sparse-table.html
+
+problemi:
+ - https://training.olinfo.it/task/preoii_biliardino
+ - https://cses.fi/problemset/task/1647
+*/
+
 #include <bits/stdc++.h>
 
 #define forall(i, s, e) for(int i=(s); i<(e); i++)

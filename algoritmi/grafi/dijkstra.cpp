@@ -1,3 +1,16 @@
+/*
+Algoritmo di Dijkstra per SSSP (Single Source Shortest Path) in un grafo senza pesi negativi
+
+teoria:
+ - dappertutto
+ - https://training.olinfo.it/cph.pdf#page=136
+
+problemi:
+ - https://training.olinfo.it/task/dijkstra
+ - https://cses.fi/problemset/task/1195
+ - https://training.olinfo.it/task/movingfaster
+*/
+
 #include <bits/stdc++.h>
 
 using namespace std;

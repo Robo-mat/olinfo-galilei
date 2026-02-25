@@ -1,3 +1,14 @@
+/*
+Calcolo di una successione per ricorrenza usando l'esponenziazione di matrici
+
+teoria:
+ - https://training.olinfo.it/cph.pdf#page=230
+
+problemi:
+ - https://training.olinfo.it/task/abc_progetti
+ - https://training.olinfo.it/task/ois_dishonestpaths
+*/
+
 #include <bits/stdc++.h>
 
 using namespace std;

@@ -1,3 +1,17 @@
+/*
+Strongly connected components (SCC), algoritmo di Kosaraju
+Due nodi u,v in un grafo diretto sono nella stessa SCC sse esiste un percorso da u a v e viceversa
+
+teoria:
+ - pdf di Carlin, pag. 36
+ - https://training.olinfo.it/cph.pdf#page=167
+
+problemi:
+ - https://cses.fi/problemset/task/1686
+ - https://cses.fi/problemset/task/1683
+ - https://training.olinfo.it/task/ois_dogtrick2
+*/
+
 #include <bits/stdc++.h>
 
 #define forall(i, s, e) for(int i=(s); i<(e); i++)

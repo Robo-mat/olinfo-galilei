@@ -1,3 +1,15 @@
+/*
+Trie: struttura dati per cercare efficientemente corrispondenze tra un dizionario di stringhe e una stringa data
+
+teoria:
+ - pdf di Carlin, pag. 16
+ - https://training.olinfo.it/cph.pdf#page=253
+
+problemi:
+ - https://cses.fi/problemset/task/1731
+ - https://training.olinfo.it/task/icecream
+*/
+
 #include <bits/stdc++.h>
 
 using namespace std;

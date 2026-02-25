@@ -1,3 +1,16 @@
+/*
+Cammini e cicli euleriani (percorsi che passano per ogni arco di un arfo non diretto esattamente una volta)
+
+teoria:
+ - pdf di Carlin, pag. 40
+ - https://training.olinfo.it/cph.pdf#page=183
+
+problemi:
+ - https://cses.fi/problemset/task/1693
+ - https://training.olinfo.it/task/oii_matita
+ - (non credo ci sia molto più dell'implementazione diretta)
+*/
+
 #include <bits/stdc++.h>
 
 #define forall(i, s, e) for(int i=(s); i<(e); i++)

@@ -1,8 +1,21 @@
+/*
+Bridges e articulation points con il DFS tree
+
+teoria:
+ - pdf di Carlin, pag. 45 (bridges), 47 (artpoints)
+ - https://codeforces.com/blog/entry/68138 (DFS tree in generale)
+
+problemi:
+ - https://cses.fi/problemset/task/2076
+ - https://cses.fi/problemset/task/2077
+ - TODO: trovare qualcosa di più delle implementazioni dirette
+*/
+
 #include <bits/stdc++.h>
 
 using namespace std;
 
-using aii = array<int, 2>;
+using query = array<int, 2>;
 
 using vi = vector<int>;
 
@@ -29,9 +42,9 @@ void find_low(int s, vi &low, vi &tin) {
     dfs(dfs, s);
 }
 
-vector<aii> find_bridges() {
+vector<query> find_bridges() {
     
-    vector<aii> B;
+    vector<query> B;
 
     vi tin(N, -1);
     vi low(N, -1);

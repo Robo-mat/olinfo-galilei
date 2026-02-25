@@ -1,3 +1,13 @@
+/*
+Algoritmo alternativo per SCC
+
+teoria:
+ - https://cp-algorithms.com/graph/strongly-connected-components.html
+
+problemi:
+ - vedi scc-kosaraju.cpp
+*/
+
 #include <bits/stdc++.h>
 
 using namespace std;

@@ -1,3 +1,16 @@
+/*
+Sqrt decomposition: stesse funzionalità di un segment tree ma un po' più semplice.
+Può essere utile in alcuni casi perché ha point update in O(1)
+ma range update - non implementato qui - e query hanno complessità O(√N)
+
+teoria:
+ - https://training.olinfo.it/cph.pdf#page=261
+ - https://cp-algorithms.com/data_structures/sqrt_decomposition.html
+
+problemi:
+ - vedi segment/classic.cpp (non tutti i problemi saranno risolvibili - O(√N) è spesso troppo lento)
+*/
+
 #include <bits/stdc++.h>
 
 #define forall(i, s, e) for(int i=(s); i<(e); i++)
@@ -31,15 +44,10 @@ struct sqrtdec {
         }
     }
 
-    void assign(int i, ll x) {
+    void upd(int i, ll x) {
         ll d = x-down[i];
         down[i] = x;
         up[i/K] += d;
-    }
-
-    void add(int i, ll x) {
-        down[i] += x;
-        up[i/K] += x;
     }
 
     ll query(int l, int r) {
@@ -75,7 +83,7 @@ int main() {
 
     assert(S.query(0, 3) == 6);
 
-    S.add(3, -10);
+    S.upd(3, -6);
 
     assert(S.query(3, 5) == -1);
 }

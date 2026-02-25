@@ -1,3 +1,13 @@
+/*
+Algoritmo di Floyd-Warshall per determinare la distanza minima tra ogni coppia di nodi in un grafo
+
+teoria:
+ - https://training.olinfo.it/cph.pdf#page=139
+
+problemi:
+ - https://cses.fi/problemset/task/1672
+*/
+
 #include <bits/stdc++.h>
 
 #define forall(i, s, e) for(int i=(s); i<(e); i++)

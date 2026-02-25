@@ -1,3 +1,9 @@
+/*
+Algoritmo per 2SAT basato su backtracking (lineare) e dfs
+
+Per i problemi vedi 2sat-scc.cpp
+*/
+
 #include <bits/stdc++.h>
 
 #define forall(i, s, e) for(int i=(s); i<(e); i++)

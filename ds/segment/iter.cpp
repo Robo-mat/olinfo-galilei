@@ -1,3 +1,13 @@
+/*
+variante iterativa del segment tree classico
+
+teoria:
+ - https://codeforces.com/blog/entry/18051
+
+problemi:
+ - stessi del segment tree classico
+*/
+
 #include <bits/stdc++.h>
 
 #define forall(i, s, e) for(int i=(s); i<(e); i++)

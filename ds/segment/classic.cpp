@@ -1,3 +1,17 @@
+/*
+Segment tree, versione ricorsiva. Risponde a query su sottoarray (somma) con point update (assegnazione)
+
+teoria:
+ - pdf di Carlin, pag. 19
+ - https://training.olinfo.it/cph.pdf#page=99
+
+problemi:
+ - https://cses.fi/problemset/task/1649
+ - https://cses.fi/problemset/task/1651
+ - https://training.olinfo.it/task/ois_renovations
+ - https://cses.fi/problemset/task/3226
+*/
+
 #include <bits/stdc++.h>
 
 using namespace std;

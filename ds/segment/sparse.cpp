@@ -1,3 +1,15 @@
+/*
+Segment tree sparso: opera su un range di valori molto ampio e crea i nodi solo quando servono.
+Solitamente può essere sostituito dall'index compression ma non quando le query sono online
+
+teoria:
+ - pdf di Carlin, pag. 29
+ - https://cp-algorithms.com/data_structures/segment_tree.html#dynamic-segment-tree
+
+problemi:
+ - https://cses.fi/problemset/task/1144 (si può fare anche con index compression)
+*/
+
 #include <bits/stdc++.h>
 
 using namespace std;

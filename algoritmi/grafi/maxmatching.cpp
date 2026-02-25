@@ -1,3 +1,15 @@
+/*
+Maximum matching in un grafo bipartito, collegato a minimum vertex cover e maximum independent set
+
+teoria:
+ - https://cp-algorithms.com/graph/kuhn_maximum_bipartite_matching.html
+
+problemi:
+ - https://cses.fi/problemset/task/1696
+ - https://training.olinfo.it/task/ois_airstrike
+ - https://training.olinfo.it/task/ois_maxislands
+*/
+
 #include <bits/stdc++.h>
 
 #define forall(i, s, e) for(int i=(s); i<(e); i++)

@@ -1,3 +1,14 @@
+/*
+Matematica: divisori, numeri primi, inversi modulari, fattoriali, binomiali
+
+teoria:
+ - https://training.olinfo.it/cph.pdf#page=207
+ - https://training.olinfo.it/cph.pdf#page=217
+
+problemi:
+ - troppi per segnarli qui
+*/
+
 #include <bits/stdc++.h>
 
 #define forall(i, s, e) for(int i=(s); i<(e); i++)
@@ -52,6 +63,23 @@ int phi(int n){
     return res;
 }
 
+/** crivello di eratostene **/
+
+const int MAXN = 1e6 + 10;
+
+bool isprime[MAXN];
+
+void sieve() {
+    fill(begin(isprime), end(isprime), 1);
+    isprime[0] = isprime[1] = 0;
+
+    for(int i=2; i<MAXN; i++) {
+        if(!isprime[i]) continue;
+        for(int j=2*i; j<MAXN; j+=i)
+            isprime[j] = 0;
+    }
+}
+
 /** algebra modulare 1: esponenziazione ed inversi modulari **/
 
 ll modexp(ll b, ll e){
@@ -85,51 +113,7 @@ vl inverses(int N, const vl &v){
     return inv;
 }
 
-/** algebra modulare 2: test di primalità **/
-
-
-ll modexp(ll b, ll e, ll m) {
-    if(e == 0) return 1;
-    ll res = modexp(b, e/2, m);
-    res = (res * res) % m;
-    if(e%2) res = (res * b) % m;
-    return res;
-}
-
-const ll bases[3] = {2, 7, 61};
-
-bool isprime(ll n) { // valido per valori < 2^32
-    
-    if(n%2==0 || n%3==0 || n%5==0)
-        return (n==2) || (n==3) || (n==5);
-
-    ll h = n-1;
-    
-    int k = ctz(h);
-    h >>= k;
-    
-    ll x;
-
-    for(ll b:bases) {
-        if(n == b) return 1;
-
-        x = modexp(b, h, n);
-
-        if((x == 1) || (x == n-1)) continue;
-
-        for(int j=1; j<k; j++) {
-            x = (x*x) % n;
-
-            if((x == 1) || (x == n-1)) break;
-        }
-
-        if(x != n-1) return 0;
-    }
-
-    return 1;
-}
-
-/** algebra modulare 3: fattoriali e binomiali **/
+/** algebra modulare 2: fattoriali e binomiali **/
 
 vl fact, inv_fact;
 
@@ -178,6 +162,11 @@ int main(){
     assert(phi(7) == 6);
 
 
+    sieve();
+
+    assert(isprime[7]);
+    assert(!isprime[999999]);
+
 
     vl v = {2, 3, 4};
     vl inv = inverses(3, v);
@@ -196,12 +185,4 @@ int main(){
     assert((9 * fast_inverse(9)) % MOD == 1);
     
     assert(catalan(4) == 14);
-
-    assert(isprime(1e9+7));
-    assert(isprime(1e9+9));
-    
-    assert(!isprime(1231440234));
-    
-    assert(isprime(61));
-    assert(!isprime(14));
 }
