@@ -15,7 +15,7 @@ problemi:
 
 using namespace std;
 
-using query = array<int, 2>;
+using aii = array<int, 2>;
 
 using vi = vector<int>;
 
@@ -42,9 +42,9 @@ void find_low(int s, vi &low, vi &tin) {
     dfs(dfs, s);
 }
 
-vector<query> find_bridges() {
+vector<aii> find_bridges() {
     
-    vector<query> B;
+    vector<aii> B;
 
     vi tin(N, -1);
     vi low(N, -1);

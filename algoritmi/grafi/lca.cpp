@@ -18,7 +18,7 @@ problemi:
 using namespace std;
 
 using vi = vector<int>;
-using query = array<int, 2>;
+using aii = array<int, 2>;
 
 vector<vi> G;
 int N;
@@ -30,7 +30,7 @@ int log2(int n) {
 struct lca {
     int N, L2;
     vector<vi> ST; // sparse table
-    vector<query> T; // T[i] = {tin[i], tout[i]}
+    vector<aii> T; // T[i] = {tin[i], tout[i]}
 
     lca() {}
     lca(int n, const vi &P, const vi &E) { // P: parent array, E: euler tour

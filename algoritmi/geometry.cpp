@@ -21,7 +21,7 @@ using pt = complex<ll>;
 #define x real()
 #define y imag()
 
-#define sz size()
+#define sz(x) (int)(x.size())
 
 // norm(p) = |p|^2
 
@@ -153,7 +153,7 @@ int inside(pt p, const vector<pt> &P) { // P[0] == P[N-1] (il primo punto è dup
 
     int inter = 0; // #intersezioni
 
-    for(int i=0; i<P.sz-1; i++) {
+    for(int i=0; i<sz(P)-1; i++) {
         if(on_segment(p, P[i], P[i+1])) return 2; // 2: sul perimetro
         inter += intersect_ray(p, P[i], P[i+1]);
     }
@@ -173,7 +173,7 @@ ll areaT(array<pt, 3> T) {
 
 ll area(const vector<pt> &P) {
     ll a = 0;
-    for(int i=0; i<P.sz-1; i++)
+    for(int i=0; i<sz(P)-1; i++)
         a += cross(P[i], P[i+1]);
     return abs(a);
 }
@@ -184,7 +184,7 @@ ll area(const vector<pt> &P) {
 
 ll blp(const vector<pt> &P) {
     ll bp = 0;
-    for(int i=0; i<P.sz-1; i++) {
+    for(int i=0; i<sz(P)-1; i++) {
         bp += gcd(P[i].x-P[i+1].x, P[i].y-P[i+1].y);
     }
     return bp;
@@ -202,9 +202,9 @@ ll ilp(const vector<pt> &P) {
 // controlla la convessità = ogni angolo è nella stessa direzione
 
 bool is_convex(const vector<pt> &P) {
-    ll s = side(P[P.sz-2], P[0], P[1]);
+    ll s = side(P[sz(P)-2], P[0], P[1]);
     
-    for(int i=1; i<P.sz-1; i++) {
+    for(int i=1; i<sz(P)-1; i++) {
         ll s2 = side(P[i-1], P[i], P[i+1]);
         
         if(s == 0) s = s2;
@@ -228,16 +228,16 @@ vector<pt> convex_hull(vector<pt> &P) {
     
     vector<pt> H;
 
-    for(int i=0; i<P.sz; i++) {
-        while(H.sz >= 2 && side(P[i], H[H.sz-2], H.back())<0)
+    for(int i=0; i<sz(P); i++) {
+        while(sz(H) >= 2 && side(P[i], H[sz(H)-2], H.back())<0)
             H.pop_back();
         H.push_back(P[i]);
     }
 
     // ignora l'ultimo punto per evitare di metterlo due volte
     // MA non ingorare il primo che va invece ripetuto
-    for(int i=P.sz-2; i>=0; i--) {
-        while(H.sz >= 2 && side(P[i], H[H.sz-2], H.back())<0)
+    for(int i=sz(P)-2; i>=0; i--) {
+        while(sz(H) >= 2 && side(P[i], H[sz(H)-2], H.back())<0)
             H.pop_back();
         H.push_back(P[i]);
     }
