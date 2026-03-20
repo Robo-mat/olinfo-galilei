@@ -63,20 +63,32 @@ int phi(int n){
     return res;
 }
 
+vi all_phi(int n) {
+    vi phi(n+1);
+    
+    for(int i=1; i<=n; i++) {
+        phi[i] += i; // phi[i] = i - sum[j|i, j<i](phi[j])
+        for(int j=2*i; j<=n; j+=i)
+            phi[j] -= phi[i];
+    }
+
+    return phi;
+}
+
 /** crivello di eratostene **/
 
 const int MAXN = 1e6 + 10;
 
-bool isprime[MAXN];
+bool isp[MAXN];
 
 void sieve() {
-    fill(begin(isprime), end(isprime), 1);
-    isprime[0] = isprime[1] = 0;
+    fill(begin(isp), end(isp), 1);
+    isp[0] = isp[1] = 0;
 
     for(int i=2; i<MAXN; i++) {
-        if(!isprime[i]) continue;
+        if(!isp[i]) continue;
         for(int j=2*i; j<MAXN; j+=i)
-            isprime[j] = 0;
+            isp[j] = 0;
     }
 }
 
@@ -164,8 +176,8 @@ int main(){
 
     sieve();
 
-    assert(isprime[7]);
-    assert(!isprime[999999]);
+    assert(isp[7]);
+    assert(!isp[999999]);
 
 
     vl v = {2, 3, 4};
