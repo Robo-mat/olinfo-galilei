@@ -31,8 +31,16 @@ pair<int, vi> kuhn(vb &C, bool c) { // C[i] = colore del nodo i, c = colore di p
         if(V[v] == it) return 0;
         V[v] = it;
 
+        for(int c:G[v]) { // così è più veloce (cerca prima un match facile)
+            if(M[c] == -1) {
+                M[c] = v;
+                M[v] = c;
+                return 1;
+            }
+        }
+
         for(int c:G[v]) {
-            if(M[c] == -1 || dfs(dfs, M[c], it)) {
+            if(dfs(dfs, M[c], it)) {
                 M[c] = v;
                 M[v] = c;
                 return 1;

@@ -1,6 +1,6 @@
 /*
 Hashing di una stringa e pattern matching
-Per una versione leggermente più semplice e decisamente più versatile vedere hashing2.cpp
+Per una versione leggermante più semplice e versatile vedere hashing2.cpp
 
 teoria:
  - pdf di Carlin, pag. 9

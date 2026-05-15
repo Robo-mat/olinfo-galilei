@@ -1,8 +1,10 @@
 /*
-Versione più versatile di hashing.cpp
+Versione più comoda e versatile di hashing.cpp
 
 H(s) = sum( s[i] * p ^ (len(s) - i - 1) )
 H[l..r) = H[0..r) - H[0..l) * p ^ (r-l)
+
+teoria ed esercizi: vedi hashing.cpp
 */
 
 #include <bits/stdc++.h>
@@ -15,12 +17,12 @@ using vl = vector<ll>;
 constexpr ll M = 1e9+7;
 constexpr ll P = 31;
 
+template <ll M, ll P> // è molto più veloce così
 struct strhash {
-    const ll M, P;
     int N;
     vl ppow, hash;
 
-    strhash(ll M, ll P, const string &s): M(M), P(P), N(s.size()) {
+    strhash(const string &s): N(s.size()) {
         ppow.resize(N+1);
         hash.resize(N+1);
 
@@ -50,7 +52,7 @@ ll hash_once(const string &s) {
 }
 
 int find(const string &s, const string &p){
-    strhash H(M, P, s);
+    strhash<M, P> H(s);
 
     ll phash = hash_once(p);
 

@@ -1,12 +1,16 @@
+/*
+Heavy Light Decomposition
+
+teoria:
+ - https://cp-algorithms.com/graph/hld.html
+
+problemi:
+ - https://cses.fi/problemset/task/2134/
+*/
+
 #include <bits/stdc++.h>
 
 #define forall(i, s, e) for(int i=(s); i<(e); i++)
-
-#ifdef DEBUG
-    #define debug(...) println(cerr, __VA_ARGS__)
-#else
-    #define debug(...)
-#endif
 
 using namespace std;
 

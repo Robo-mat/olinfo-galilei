@@ -1,3 +1,14 @@
+/*
+Centroid decomposition
+
+teoria:
+ - https://cp-algorithms.com/graph/centroid_decomposition.html
+ - https://wiki.olinfo.it/2024/tree_decomposition.pdf
+
+problemi:
+ - https://training.olinfo.it/task/ois_tournaments
+*/
+
 #include <bits/stdc++.h>
 
 using namespace std;
@@ -9,17 +20,19 @@ struct centroid {
     int N;
     vector<vi> &G;
 
-    vi P, S; // parent, size
+    vi P; // parent (nell'albero dei centroid)
+    vi S; // size (provvisoria)
     vb V; // visited
 
     centroid(int N, vector<vi> &G): N(N), G(G) {
         P.resize(N);
         S.resize(N);
         V.resize(N);
+        
         build(0, -1);
     }
 
-    void build(int v, int p) {
+    int build(int v, int p) {
         dfs_sz(v, p);
         
         int cen = find_centroid(v, p, S[v]);
@@ -27,8 +40,16 @@ struct centroid {
         V[cen] = 1;
         P[cen] = p;
 
-        for(int u:G[cen])
-            if(!V[u]) build(u, cen);
+        vi ch;
+
+        for(int u:G[cen]) {
+            if(V[u]) continue;
+            ch.push_back(build(u, cen));
+        }
+        
+        // se necessario processa le informazioni di ogni figlio in ch
+
+        return cen;
     };
 
     void dfs_sz(int v, int p) { // calcola la size
@@ -47,12 +68,15 @@ struct centroid {
         
         while(!found) {
             found = 1;
+            
             for(int c:G[v]) {
-                if(c == p || V[c] || S[c] <= n/2) continue;
+                if(c == p || V[c]) continue;
                 
-                p = v; v = c;
-                found = 0;
-                break;
+                if(S[c] > n/2) {
+                    p = v; v = c; // muovo in c
+                    found = 0;
+                    break;
+                }
             }
         }
 

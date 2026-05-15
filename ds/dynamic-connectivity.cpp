@@ -1,10 +1,16 @@
-#include <bits/stdc++.h>
+/*
+Connettività dinamica: risponde a query di aggiunte/rimozioni di archi offline
 
-#ifdef DEBUG
-    #define debug(...) println(cerr, __VA_ARGS__)
-#else
-    #define debug(...)
-#endif
+teoria:
+ - https://cp-algorithms.com/data_structures/deleting_in_log_n.html
+ - https://wiki.olinfo.it/it/lezioni/advanced/connettivita-dinamica
+
+problemi:
+ - https://cses.fi/problemset/task/2133
+ - https://training.olinfo.it/task/ois_andqueries
+*/
+
+#include <bits/stdc++.h>
 
 #define forall(i, s, e) for(int i=(s); i<(e); i++)
 
@@ -14,7 +20,7 @@ using vi = vector<int>;
 
 using aii = array<int, 2>;
 
-aii &srt(aii &x) {
+aii &srt(aii &x) { // sort di un aii
     if(x[0]>x[1]) swap(x[1], x[0]);
     return x;
 }
@@ -148,6 +154,7 @@ struct dyconn {
     }
 };
 
+// esempio: https://cses.fi/problemset/task/2133
 int main() {
     cin.tie(0);
     ios_base::sync_with_stdio(0);

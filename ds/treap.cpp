@@ -8,23 +8,10 @@ using vl = vector<ll>;
 struct node;
 using pnode = node*;
 
-void split(pnode t, ll key, pnode &l, pnode &r);
-pnode merge(pnode l, pnode r);
-
-void insert(pnode &t, ll key);
-pnode erase(pnode &t, ll key);
-
-pnode build(const vl &v);
-pnode search(pnode t, ll key);
-
-int index_of_key(pnode t, ll key);
-pnode node_by_index(pnode t, int idx);
-
-int size(pnode t);
-void upd(pnode t);
-void join(pnode t, pnode l, pnode r);
-
 const int MAXN = 1e6;
+
+pnode nd[MAXN];
+
 
 ll myrand() {
     constexpr ll M = 1e9+7;
@@ -45,7 +32,6 @@ struct node {
     node(ll key, int pr): key(key), pr(pr), size(1) {}
 };
 
-pnode nd[MAXN];
 
 int size(pnode t) {
     return t? t->size : 0;
@@ -93,30 +79,34 @@ pnode merge(pnode l, pnode r) {
     }
 }
 
-void insert(pnode &t, ll key) {
-    if(search(t, key)) return;
-    
-    pnode n = new node(key);
-    pnode l, r;
-
-    split(t, key, l, r);
-    t = merge(merge(l, n), r);
+pnode merge_generic(pnode a, pnode b) {
+    if(!a) return b;
+    if(!b) return a;
+    if(a->pr < b->pr) swap(a, b); // a ha priority maggiore
+    pnode bl, br;
+    split(b, a->key, bl, br);
+    a->l = merge_generic(a->l, bl);
+    a->r = merge_generic(a->r, br);
+    return a;
 }
 
-void delete_tree(pnode t) {
-    if(!t) return;
-    delete_tree(t->l);
-    delete_tree(t->r);
-    delete t;
+void insert(pnode &t, ll key) {
+    if(search(t, key)) return;
+    pnode l, r;
+    split(t, key, l, r);
+    t = merge(merge(l, new node(key)), r);
+}
+
+pnode erase(pnode &t, int l, int r) { // erase [l...r)
+    pnode tl, tr, el;
+    split(t, l, tl, el);
+    split(el, r, el, tr);
+    t = merge(tl, tr);
+    return el;
 }
 
 pnode erase(pnode &t, ll key) {
-    pnode l, r, el;
-    split(t, key, l, el);
-    split(el, key+1, el, r);
-    t = merge(l, r);
-
-    return el;
+    return erase(t, key, key+1);
 }
 
 int index_of_key(pnode t, ll key) {

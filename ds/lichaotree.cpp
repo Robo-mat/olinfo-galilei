@@ -1,10 +1,15 @@
-#include <bits/stdc++.h>
+/*
+Li Chao Tree per CHT generico
 
-#ifdef DEBUG
-    #define debug(...) println(cerr, __VA_ARGS__)
-#else
-    #define debug(...)
-#endif
+teoria:
+ - https://cp-algorithms.com/geometry/convex_hull_trick.html
+
+problemi:
+ - https://cses.fi/problemset/task/2085
+ - https://training.olinfo.it/task/ois_boring
+*/
+
+#include <bits/stdc++.h>
 
 using namespace std;
 
@@ -55,22 +60,18 @@ struct LCT {
     }
 
     void insert(int i, ll tl, ll tr, line &fn) {
-        //debug("i {} [{}, {}]", i, tl, tr);
 
         auto &fi = T[i].fun;
 
         ll tm = (tl+tr)/2;
 
-        bool minl = fn(tl) < fi(tl);
-        bool minm = fn(tm) < fi(tm);
-
-        if(minm) swap(fi, fn);
+        if(fn(tm) < fi(tm)) swap(fi, fn);
         
         if(tl == tr) return;
 
         extend(i);
 
-        if(minl != minm)
+        if(fn(tl) < fi(tl))
             insert(T[i].l, tl, tm, fn);
         else
             insert(T[i].r, tm+1, tr, fn);

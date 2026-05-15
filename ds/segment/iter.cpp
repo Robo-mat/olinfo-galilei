@@ -47,7 +47,7 @@ struct segment {
     }
 
     ll query(int l, int r){ // [l, r)
-        ll res = 0;
+        ll res = IDENTITY;
         l += N, r += N;
         for (; l < r; l/=2, r/=2) {
             if(l%2) res += T[l++];
