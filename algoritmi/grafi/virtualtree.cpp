@@ -1,3 +1,19 @@
+/*
+Virtual tree
+Per rispondere a query su sottoinsiemi dei nodi di un albero
+
+The set of vertices of the Auxiliary Tree corresponding to S will be
+the minimal set P such that S ⊆ P and P is closed under the LCA operation.
+
+teoria:
+ - https://codeforces.com/blog/entry/140066
+
+problemi:
+ - https://codeforces.com/contest/613/problem/D
+ - https://training.olinfo.it/task/iiot_butea
+ - vedi il blog di cf
+*/
+
 #include <bits/stdc++.h>
 
 using namespace std;
