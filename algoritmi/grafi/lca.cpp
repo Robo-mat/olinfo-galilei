@@ -8,7 +8,8 @@ teoria:
 problemi:
  - https://cses.fi/problemset/task/1688
  - https://training.olinfo.it/task/lca
- - https://training.olinfo.it/task/itacpc_bookcase
+ - https://training.olinfo.it/task/weoi_multihop
+ - https://training.olinfo.it/task/itacpc_bookcase (serve anche string hashing)
 */
 
 #include <bits/stdc++.h>
@@ -62,18 +63,18 @@ struct lca {
         }
     }
 
-    bool is_ancestor(int a, int b) { // return (a is ancestor of b)
+    bool anc(int a, int b) { // return (a is ancestor of b)
         return T[a][0] <= T[b][0] && T[b][1] <= T[a][1];
     }
 
     int query(int a, int b) {
 
-        if(is_ancestor(a, b)) return a;
-        if(is_ancestor(b, a)) return b;
+        if(anc(a, b)) return a;
+        if(anc(b, a)) return b;
 
         int k = L2;
-        while(!is_ancestor(ST[a][0], b)) {
-            for(; is_ancestor(ST[a][k], b); k--);
+        while(!anc(ST[a][0], b)) {
+            for(; anc(ST[a][k], b); k--);
             a = ST[a][k];
         }
         
@@ -121,7 +122,7 @@ int main() {
 
     lca LCA(N, P, E);
 
-    assert(LCA.is_ancestor(1, 6));
+    assert(LCA.anc(1, 6));
     assert(LCA.query(4, 5) == 1);
 
     assert(LCA.query(2, 4) == 0);

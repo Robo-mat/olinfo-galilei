@@ -20,43 +20,21 @@ using namespace std;
 using ll = long long;
 using vi = vector<int>;
 
-struct DSU {
+struct DSU { // versione modificata: union by size
     int N;
-    vi R;
-
-    DSU(int N): N(N) {
-        R.resize(N);
-        iota(R.begin(), R.end(), 0);
-    }
-
-    int find(int v){
-        return (R[v] == v)? v : R[v]=find(R[v]);
-    }
-
-    bool merge(int a, int b){
-        a = find(a);
-        b = find(b);
-        if(a == b) return 0;
-        R[a] = b;
-        return 1;
-    }
-};
-
-struct DSU2 { // versione modificata: union by size
-    int N;
-    vi R; // R[i] è il parent se i non è radice altrimenti il negativo del numero di elementi nell'albero
-          // se R[i] è negativo allora i è radice
+    vi P; // P[i] è il parent se i non è radice altrimenti il negativo del numero di elementi nell'albero
+          // se P[i] è negativo allora i è radice
     
-    DSU2(int N): N(N) {
-        R.assign(N, -1);
+    DSU(int N): N(N) {
+        P.assign(N, -1);
     }
 
     int find(int v){
-        return (R[v]<0)? v : R[v]=find(R[v]);
+        return (P[v]<0)? v : P[v]=find(P[v]);
     }
 
     int size(int v){
-        return -R[find(v)];
+        return -P[find(v)];
     }
 
     bool merge(int a, int b){
@@ -64,30 +42,30 @@ struct DSU2 { // versione modificata: union by size
         b = find(b);
         if(a == b) return 0;
 
-        if(R[a] > R[b]) swap(a, b); // if(size(a) < size(b))
+        if(P[a] > P[b]) swap(a, b); // if(size(a) < size(b))
 
-        R[a] += R[b];
-        R[b] = a;
+        P[a] += P[b];
+        P[b] = a;
         return 1;
     }
 };
 
 
-struct dsu_rollback { // aggiunge rollback tenendo uno stack di modifiche
+struct RDSU { // aggiunge rollback tenendo uno stack di modifiche
     struct edit {
-        int a, ra, b, rb;
+        int a, pa, b, pb;
     };
 
     int N;
-    vi R;
+    vi P;
     stack<edit> E;
 
-    dsu_rollback(int N) {
-        R.resize(N, -1);
+    RDSU(int N) {
+        P.resize(N, -1);
     };
 
     int find(int i) {
-        return R[i]<0? i : find(R[i]); // fare path compression è scomodo
+        return P[i]<0? i : find(P[i]); // meglio non fare path compression, il rollback si rompe
     }
 
     void merge(int a, int b) {
@@ -99,18 +77,18 @@ struct dsu_rollback { // aggiunge rollback tenendo uno stack di modifiche
             return;
         }
 
-        if(R[a] > R[b]) swap(a, b);
+        if(P[a] > P[b]) swap(a, b);
 
-        E.emplace(a, R[a], b, R[b]);
+        E.emplace(a, P[a], b, P[b]);
 
-        R[a] += R[b];
-        R[b] = a;
+        P[a] += P[b];
+        P[b] = a;
     }
 
     void rollback() {
-        auto [a, ra, b, rb] = E.top();
+        auto [a, pa, b, pb] = E.top();
         if(a == -1) return;
-        R[a] = ra, R[b] = rb;
+        P[a] = pa, P[b] = pb;
     }
 };
 

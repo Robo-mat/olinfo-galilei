@@ -1,5 +1,5 @@
 /*
-Matematica: divisori, numeri primi, inversi modulari, fattoriali, binomiali
+Matematica: divisori, numeri primi, inversi modulari, fattoriali, binomiali,...
 
 teoria:
  - https://training.olinfo.it/cph.pdf#page=207
@@ -12,6 +12,8 @@ problemi:
 #include <bits/stdc++.h>
 
 #define forall(i, s, e) for(int i=(s); i<(e); i++)
+
+#define sz(x) (int)(x).size()
 
 using namespace std;
 
@@ -157,11 +159,35 @@ ll catalan(int n) { // catalan(n) = binomial(2n, n) / (n+1) = (2n)! / (n! (n+1)!
     return (((fact[2*n] * inv_fact[n]) % MOD) * inv_fact[n+1]) % MOD;
 }
 
+/** Interpolazione di Lagrange **/
+
+int linter(const vl &y, ll x) {
+    if(x < sz(y)) return y[x];
+
+    ll ans = 0;
+    ll k = 1;
+
+    forall(j, 1, sz(y)) {
+        k = (k * (x - j + MOD)) % MOD;
+        k = (k * inverse(MOD - j)) % MOD;
+    }
+
+    forall(i, 0, sz(y)) {
+        ans = (ans + y[i]*k) % MOD;
+        
+        if(i+1 >= sz(y)) break;
+
+        k = (k * (x-i) % MOD * inverse(x - (i + 1))) % MOD;
+        k = (k * (i + MOD - (sz(y) - 1)) % MOD * inverse(i + 1)) % MOD;
+    }
+
+    return ans;
+}
+
 int main(){
 
     assert(gcd(24, 18) == 6);
     assert(gcd(8, 13) == 1);
-
 
     ll n = 24;
     vl div = divisors(n);

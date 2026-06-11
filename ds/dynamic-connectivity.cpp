@@ -25,24 +25,24 @@ aii &srt(aii &x) { // sort di un aii
     return x;
 }
 
-struct dsu_rollback {
+struct RDSU {
     struct edit {
-        int a, b, ra, rb;
+        int a, b, pa, pb;
         int c;
-        edit(int a, int b, int ra, int rb, int c): a(a), b(b), ra(ra), rb(rb), c(c) {}
+        edit(int a, int b, int ra, int rb, int c): a(a), b(b), pa(ra), pb(rb), c(c) {}
     };
 
     int N, C;
     stack<edit> E;
-    vector<int> R;
+    vector<int> P;
 
     void init(int n) {
         N = C = n;
-        R.assign(N, -1);
+        P.assign(N, -1);
     }
 
     int find(int i) {
-        return R[i]<0? i : find(R[i]);
+        return P[i]<0? i : find(P[i]);
     }
 
     bool merge(int a, int b) {
@@ -54,12 +54,12 @@ struct dsu_rollback {
             return 0;
         }
 
-        E.emplace(a, b, R[a], R[b], C);
+        E.emplace(a, b, P[a], P[b], C);
 
-        if(R[a] > R[b]) swap(a, b);
+        if(P[a] > P[b]) swap(a, b);
         
-        R[a] += R[b];
-        R[b] = a;
+        P[a] += P[b];
+        P[b] = a;
         C--;
 
         return 1;
@@ -67,12 +67,12 @@ struct dsu_rollback {
 
     void rollback() {
         if(E.empty()) return;
-        auto [a, b, ra, rb,c] = E.top();
+        auto [a, b, pa, pb,c] = E.top();
         E.pop();
 
         if(a == -1) return;
         
-        R[a] = ra, R[b] = rb;
+        P[a] = pa, P[b] = pb;
         C = c;
     }
 };
@@ -82,7 +82,7 @@ struct dyconn {
     int q, Q;
 
     vector<vector<aii>> ST;
-    dsu_rollback dsu;
+    RDSU dsu;
 
     vi ans;
 
