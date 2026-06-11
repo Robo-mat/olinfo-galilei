@@ -24,83 +24,60 @@ using aii = array<int, 2>;
 vector<vi> G;
 int N;
 
-int log2(int n) {
-    return 31 - __builtin_clz(n);
-}
+struct LCA {
+    vector<vi> up;
 
-struct lca {
-    int N, L2;
-    vector<vi> ST; // sparse table
-    vector<aii> T; // T[i] = {tin[i], tout[i]}
+    vi tin, tout;
+    int t;
 
-    lca() {}
-    lca(int n, const vi &P, const vi &E) { // P: parent array, E: euler tour
-        init(n, P, E);
+    int H;
+
+    void init(int rt=0) {
+        for(H=1; (1<<H)<N; H++);
+        H++;
+
+        up.assign(H, vi(N));
+        
+        tin.resize(N);
+        tout.resize(N);
+        t = 0;
+
+        dfs(rt, rt);
     }
 
-    void init(int n, const vi &P, const vi &E) {
-        N = n;
-        
-        for(L2 = 1; (1<<L2) < N; L2++);
+    void dfs(int v, int p) {
+        up[0][v] = p;
 
-        // sparse table
-        ST.assign(N, vi(L2+1));
-        forall(i, 0, N)
-            ST[i][0] = P[i];
-        
-        forall(p, 0, L2) {
-            forall(i, 0, N) {
-                ST[i][p+1] = ST[ST[i][p]][p];
-            }
+        forall(h, 1, H)
+            up[h][v] = up[h-1][up[h-1][v]];
+
+        tin[v] = t++;
+
+        for(int c:G[v]) {
+            if(c == p) continue;
+            dfs(c, v);
         }
 
-        // tin/tout
-        T.assign(N, {-1, -1});
-        forall(i, 0, 2*N) {
-            int v = E[i];
-            if(T[v][0] == -1) T[v][0] = i;
-            else T[v][1] = i;
-        }
+        tout[v] = t;
     }
 
-    bool anc(int a, int b) { // return (a is ancestor of b)
-        return T[a][0] <= T[b][0] && T[b][1] <= T[a][1];
+    bool anc(int a, int b) {
+        return tin[a]<=tin[b] && tout[b]<=tout[a];
     }
 
     int query(int a, int b) {
-
         if(anc(a, b)) return a;
         if(anc(b, a)) return b;
 
-        int k = L2;
-        while(!anc(ST[a][0], b)) {
-            for(; anc(ST[a][k], b); k--);
-            a = ST[a][k];
+        int h = H-1;
+        while(!anc(up[0][a], b)) {
+            for(; anc(up[h][a], b); h--);
+            a = up[h][a];
         }
-        
-        return ST[a][0];
+
+        return up[0][a];
     }
 };
-
-void dfsP(vi &P, int v, int p) {
-    P[v] = p;
-    
-    for(int c:G[v]){
-        if(c==p) continue;
-        dfsP(P, c, v);
-    }
-}
-
-void dfsE(vi &E, int v, int p) {
-    E.push_back(v);
-    
-    for(int c:G[v]){
-        if(c==p) continue;
-        dfsE(E, c, v);
-    }
-
-    E.push_back(v);
-}
 
 int main() {
 
@@ -116,15 +93,13 @@ int main() {
         {},
     };
 
-    vi P(N), E;
-    dfsP(P, 0, 0);
-    dfsE(E, 0, 0);
+    LCA lca;
 
-    lca LCA(N, P, E);
+    lca.init();
 
-    assert(LCA.anc(1, 6));
-    assert(LCA.query(4, 5) == 1);
+    assert(lca.anc(1, 6));
+    assert(lca.query(4, 5) == 1);
 
-    assert(LCA.query(2, 4) == 0);
-    assert(LCA.query(1, 7) == 1);
+    assert(lca.query(2, 4) == 0);
+    assert(lca.query(1, 7) == 1);
 }
