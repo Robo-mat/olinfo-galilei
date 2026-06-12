@@ -19,15 +19,17 @@ using namespace std;
 using ll = long long;
 using vl = vector<ll>;
 
+// spesso servono almeno due coppie diverse (M, P)
+
 constexpr ll M = 1e9+7;
 constexpr ll P = 31;
 
+template<ll M, ll P> // è molto più veloce così (+constexpr per M e P)
 struct strhash {
-    const ll M, P;
     int N;
     vl ppow, hash;
 
-    strhash(ll M, ll P, const string &s): M(M), P(P), N(s.size()) {
+    strhash(const string &s): N(s.size()) {
         ppow.resize(N+1);
         hash.resize(N+1);
 
@@ -63,7 +65,7 @@ ll hash_once(const string &s) {
 
 int find(const string &s, const string &p) {
     string comb = p + "#" + s;
-    strhash H(M, P, comb);
+    strhash<M, P> H(comb);
 
     int count = 0;
     int maxn = comb.size()-p.size()+1;

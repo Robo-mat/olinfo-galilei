@@ -14,10 +14,12 @@ using namespace std;
 using ll = long long;
 using vl = vector<ll>;
 
+// spesso servono almeno due coppie diverse (M, P)
+
 constexpr ll M = 1e9+7;
 constexpr ll P = 31;
 
-template <ll M, ll P> // è molto più veloce così
+template <ll M, ll P> // è molto più veloce così (+constexpr per M e P)
 struct strhash {
     int N;
     vl ppow, hash;
