@@ -77,6 +77,25 @@ vi all_phi(int n) {
     return phi;
 }
 
+
+/*
+somma di floor(n/i) per i=1...n
+è anche la somma di d(i) per i=1...n
+con d(i) numero di divisori di i
+*/
+
+ll sumdiv(ll N) {
+    ll s = 0;
+    ll i;
+
+    for(i=1; i*i<=N; i++) {
+        s += N/i;
+    }
+
+    return 2*s - (i-1)*(i-1);
+}
+
+
 /** crivello di eratostene **/
 
 const int MAXN = 1e6 + 10;

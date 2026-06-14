@@ -33,8 +33,13 @@ struct fenwick {
 
     void init(int n, const vl &V){
         init(n);
-        forall(i, 0, N) // questa e' O(NlogN); si puo' fare in O(N) calcolandosi le somme prefisse di V
-            add(i, V[i]);
+        
+        forall(i, 0, N)
+            T[i+1] = T[i]+V[i];
+        
+        for(int i=N; i>0; i--) {
+            T[i] -= T[i - (i&(-i))];
+        }
     }
 
     ll sum(int i){ // [0, i)
