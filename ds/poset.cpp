@@ -4,6 +4,9 @@ come il set dei minimali di un poset di coppie (x, y), dove
     (x1, y1) <= (x2, y2) <=> (x1 <= x2) && (y1 >= y2)
 
 La DS supporta aggiunta di punti (x, y) e query di minima y di un punto con x >= k
+
+Difficoltà: **
+Importanza: ***
 */
 
 #include <bits/stdc++.h>

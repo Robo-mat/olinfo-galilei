@@ -1,6 +1,9 @@
 /*
 Cammini e cicli euleriani (percorsi che passano per ogni arco di un arfo non diretto esattamente una volta)
 
+Difficoltà: ***
+Importanza: **
+
 teoria:
  - pdf di Carlin, pag. 40
  - https://training.olinfo.it/cph.pdf#page=183

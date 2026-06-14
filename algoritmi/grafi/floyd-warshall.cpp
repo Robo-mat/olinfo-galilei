@@ -1,6 +1,9 @@
 /*
 Algoritmo di Floyd-Warshall per determinare la distanza minima tra ogni coppia di nodi in un grafo
 
+Difficoltà: ***
+Importanza: **
+
 teoria:
  - https://training.olinfo.it/cph.pdf#page=139
 

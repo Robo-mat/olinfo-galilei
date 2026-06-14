@@ -17,7 +17,7 @@ int main(){
         adj[p-1].push_back(a);
     }
     int s; cin >> s; // start
-    int m=0;
+    
     queue<int> q;
     q.push(s);
     vector<int> d(N,1e9);

@@ -2,6 +2,9 @@
 Nearest smaller values: nsv[i] = il più grande j<i t.c. v[j]<v[i], o -1 se tale j non esiste
 Idea simile per MinK : minK[i] = indice del minimo elemento in v[i..i+K)
 
+Difficoltà: **
+Importanza: ****
+
 teoria:
  - pdf di Carlin, pag. 33
  - https://cses.fi/problemset/model/1645/

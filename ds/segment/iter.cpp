@@ -1,6 +1,9 @@
 /*
 variante iterativa del segment tree classico
 
+Difficoltà: ***
+Importanza: **
+
 teoria:
  - https://codeforces.com/blog/entry/18051
 

@@ -1,3 +1,17 @@
+/*
+SPFA: shortest path su grafi con pesi anche negativi
+Utile per maxflow-mincost
+
+Difficoltà: ***
+Importanza: ***
+
+teoria:
+ - 
+
+problemi:
+ - 
+*/
+
 #include <bits/stdc++.h>
 
 #ifdef DEBUG

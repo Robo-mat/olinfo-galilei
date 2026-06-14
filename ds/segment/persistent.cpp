@@ -1,6 +1,9 @@
 /*
 Segment tree persistente: permette di rispondere online a query su versioni passate dell'array
 
+Difficoltà: ***
+Importanza: ***
+
 teoria:
  - pdf di Carlin, pag. 27
  - https://cp-algorithms.com/data_structures/segment_tree.html#preserving-the-history-of-its-values-persistent-segment-tree

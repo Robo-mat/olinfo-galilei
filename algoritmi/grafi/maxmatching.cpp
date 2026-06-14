@@ -1,6 +1,9 @@
 /*
 Maximum matching in un grafo bipartito, collegato a minimum vertex cover e maximum independent set
 
+Difficoltà: ****
+Importanza: **
+
 teoria:
  - https://cp-algorithms.com/graph/kuhn_maximum_bipartite_matching.html
 

@@ -1,6 +1,9 @@
 /*
 Edmonds-Karp per maxflow/mincut
 
+Difficoltà: ****
+Importanza: ***
+
 teoria:
  - https://cp-algorithms.com/graph/edmonds_karp.html
  - https://wiki.olinfo.it/it/2026/stage/2 (lezione sui flussi)
@@ -51,7 +54,7 @@ struct maxflow {
 
     int s, t;
 
-    maxflow(int N, int s, int t, vector<vi> &G, vector<edge> &E): N(N), s(s), t(t), G(G), E(E) {
+    maxflow(int N, int s, int t, vector<vi> &G, vector<edge> &E): N(N), E(E), G(G), s(s), t(t) {
         P.resize(N);
     }
 

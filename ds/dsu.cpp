@@ -1,6 +1,9 @@
 /*
 DSU, DSU con rollback, MST (algoritmo di Kruskal)
 
+Difficoltà: **
+Importanza: ****
+
 teoria:
  - https://training.olinfo.it/cph.pdf#page=151 (Kruskal)
  - https://training.olinfo.it/cph.pdf#page=155 (DSU)

@@ -1,6 +1,9 @@
 /*
 Heavy Light Decomposition
 
+Difficoltà: ****
+Importanza: **
+
 teoria:
  - https://cp-algorithms.com/graph/hld.html
 

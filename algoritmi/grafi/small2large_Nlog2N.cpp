@@ -1,3 +1,17 @@
+/*
+Small to large per DP/query offline su alberi in O(Nlog^2N)
+
+Difficoltà: ***
+Importanza: ***
+
+teoria:
+ - 
+
+problemi:
+ - 
+
+*/
+
 #include <bits/stdc++.h>
 
 #define sz(x) (int)(x).size()

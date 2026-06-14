@@ -3,6 +3,9 @@ FFT (Fast Fourier Transform)
 In teoria serve a moltiplicare polinomi velocemente,
 in pratica si usa per molte cose diverse
 
+Difficoltà: ****
+Importanza: **
+
 teoria:
  - https://wiki.olinfo.it/it/lezioni/advanced/fft
 

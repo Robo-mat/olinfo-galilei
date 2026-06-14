@@ -1,6 +1,9 @@
 /*
 CHT per rette con coefficiente angolare crescente/decrescente
 
+Difficoltà: ****
+Importanza: **
+
 problemi:
  - https://cses.fi/problemset/task/2084
 */

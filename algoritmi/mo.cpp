@@ -2,6 +2,9 @@
 Algoritmo di mo: risponde a query offline in O((q+n)sqrt(N))
 Ordina le query in base al blocco a cui appartiene l'estremo sinistro degli intervalli
 
+Difficoltà: ****
+Importanza: ***
+
 teoria:
  - https://training.olinfo.it/cph.pdf#page=265
  - https://cp-algorithms.com/data_structures/sqrt_decomposition.html#mos-algorithm

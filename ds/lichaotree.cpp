@@ -1,6 +1,9 @@
 /*
 Li Chao Tree per CHT generico
 
+Difficoltà: ****
+Importanza: ***
+
 teoria:
  - https://cp-algorithms.com/geometry/convex_hull_trick.html
 

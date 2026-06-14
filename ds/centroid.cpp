@@ -1,6 +1,9 @@
 /*
 Centroid decomposition
 
+Difficoltà: ****
+Importanza: ***
+
 teoria:
  - https://cp-algorithms.com/graph/centroid_decomposition.html
  - https://wiki.olinfo.it/2024/tree_decomposition.pdf

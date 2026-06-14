@@ -1,6 +1,9 @@
 /*
 Calcolo di una successione per ricorrenza usando l'esponenziazione di matrici
 
+Difficoltà: ***
+Importanza: **
+
 teoria:
  - https://training.olinfo.it/cph.pdf#page=230
 

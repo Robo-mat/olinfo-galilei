@@ -3,6 +3,9 @@ Applicazione del segment tree (o, in questo caso, fenwick tree ma non cambia)
 È un set che permette di acedere all'i-esimo elemento più piccolo
 sapendo in precedenza tutti i valori che saranno mai inseriti (necessario per fare index compression)
 
+Difficoltà: ***
+Importanza: ***
+
 teoria: /
 
 problemi:
@@ -93,7 +96,7 @@ struct index_compression {
     int N;
     vl V;
 
-    index_compression(int N, const vl &v): V(v) {
+    index_compression(int n, const vl &v): N(n), V(v) {
         sort(V.begin(), V.end());
     }
 

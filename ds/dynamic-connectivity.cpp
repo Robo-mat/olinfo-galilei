@@ -1,6 +1,9 @@
 /*
 Connettività dinamica: risponde a query di aggiunte/rimozioni di archi offline
 
+Difficoltà: ****
+Importanza: **
+
 teoria:
  - https://cp-algorithms.com/data_structures/deleting_in_log_n.html
  - https://wiki.olinfo.it/it/lezioni/advanced/connettivita-dinamica
@@ -149,7 +152,7 @@ struct dyconn {
             dfs(2*i+1);
         }
 
-        for(auto &x:ST[i])
+        for(auto &x:ST[i]) //NOLINT
             dsu.rollback();
     }
 };

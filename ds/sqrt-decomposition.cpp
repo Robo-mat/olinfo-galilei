@@ -3,6 +3,9 @@ Sqrt decomposition: stesse funzionalità di un segment tree ma un po' più sempl
 Può essere utile in alcuni casi perché ha point update in O(1)
 ma range update - non implementato qui - e query hanno complessità O(√N)
 
+Difficoltà: **
+Importanza: ***
+
 teoria:
  - https://training.olinfo.it/cph.pdf#page=261
  - https://cp-algorithms.com/data_structures/sqrt_decomposition.html

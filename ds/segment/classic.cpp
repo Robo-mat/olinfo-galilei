@@ -1,6 +1,9 @@
 /*
 Segment tree, versione ricorsiva. Risponde a query su sottoarray (somma) con point update (assegnazione)
 
+Difficoltà: ***
+Importanza: ****
+
 teoria:
  - pdf di Carlin, pag. 19
  - https://training.olinfo.it/cph.pdf#page=99

@@ -1,6 +1,9 @@
 /*
 XOR basis
 
+Difficoltà: ****
+Importanza: *
+
 teoria:
  - https://codeforces.com/blog/entry/100066
  

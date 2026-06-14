@@ -1,6 +1,9 @@
 /*
 Algoritmo di Dijkstra per SSSP (Single Source Shortest Path) in un grafo senza pesi negativi
 
+Difficoltà: ***
+Importanza: ****
+
 teoria:
  - dappertutto
  - https://training.olinfo.it/cph.pdf#page=136

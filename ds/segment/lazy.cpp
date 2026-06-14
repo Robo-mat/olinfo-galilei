@@ -1,6 +1,9 @@
 /*
 Segment tree con lazy propagation: supporta range update e query
 
+Difficoltà: ***
+Importanza: ***
+
 teoria:
  - pdf di Carlin, pag. 24
  - https://training.olinfo.it/cph.pdf#page=268

@@ -1,6 +1,9 @@
 /*
 Trie: struttura dati per cercare efficientemente corrispondenze tra un dizionario di stringhe e una stringa data
 
+Difficoltà: ***
+Importanza: ***
+
 teoria:
  - pdf di Carlin, pag. 16
  - https://training.olinfo.it/cph.pdf#page=253

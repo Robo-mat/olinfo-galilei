@@ -1,6 +1,9 @@
 /*
 Algoritmo per 2SAT basato su backtracking (lineare) e dfs
 
+Difficoltà: ***
+Importanza: **
+
 Per i problemi vedi 2sat-scc.cpp
 */
 

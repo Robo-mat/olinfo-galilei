@@ -1,6 +1,9 @@
 /*
 2SAT con l'algoritmo classico (SCC)
 
+Difficoltà: ***
+Importanza: **
+
 teoria:
  - https://training.olinfo.it/cph.pdf#page=170
  - per SCC vedi il file apposito

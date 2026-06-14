@@ -1,6 +1,9 @@
 /*
 Matematica: divisori, numeri primi, inversi modulari, fattoriali, binomiali,...
 
+Difficoltà: varia (da ** a ****)
+Importanza: varia (da * a *****)
+
 teoria:
  - https://training.olinfo.it/cph.pdf#page=207
  - https://training.olinfo.it/cph.pdf#page=217
@@ -23,7 +26,12 @@ using vl = vector<ll>;
 
 constexpr ll MOD = 1e9 + 7;
 
-/****** funzioni varie ******/
+/*
+Funzioni varie: bit count e divisori
+
+Difficoltà: **
+Importanza: ***** (a parte phi)
+*/
 
 #define ctz __builtin_ctzll
 #define clz __builtin_clzll
@@ -82,6 +90,9 @@ vi all_phi(int n) {
 somma di floor(n/i) per i=1...n
 è anche la somma di d(i) per i=1...n
 con d(i) numero di divisori di i
+
+Difficoltà: **
+Importanza: ***
 */
 
 ll sumdiv(ll N) {
@@ -96,7 +107,13 @@ ll sumdiv(ll N) {
 }
 
 
-/** crivello di eratostene **/
+/**
+Crivello di eratostene
+Trova i primi in [1, n]
+
+Difficoltà: **
+Importanza: ****
+**/
 
 const int MAXN = 1e6 + 10;
 
@@ -113,7 +130,12 @@ void sieve() {
     }
 }
 
-/** algebra modulare 1: esponenziazione ed inversi modulari **/
+/**
+Algebra modulare 1: esponenziazione ed inversi modulari
+
+Difficoltà: ***
+Importanza: ****
+**/
 
 ll modexp(ll b, ll e){
     if(e == 0) return 1;
@@ -146,7 +168,12 @@ vl inverses(int N, const vl &v){
     return inv;
 }
 
-/** algebra modulare 2: fattoriali e binomiali **/
+/*
+Algebra modulare 2: fattoriali e binomiali
+
+Difficoltà: ***
+Importanza: ***
+*/
 
 vl fact, inv_fact;
 
@@ -178,7 +205,14 @@ ll catalan(int n) { // catalan(n) = binomial(2n, n) / (n+1) = (2n)! / (n! (n+1)!
     return (((fact[2*n] * inv_fact[n]) % MOD) * inv_fact[n+1]) % MOD;
 }
 
-/** Interpolazione di Lagrange **/
+
+/*
+Interpolazione di Lagrange
+Trova P(x) dato P(0), P(1),..., P(deg(P))
+
+Difficoltà: ****
+Importanza: *
+*/
 
 int linter(const vl &y, ll x) {
     if(x < sz(y)) return y[x];

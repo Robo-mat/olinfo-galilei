@@ -1,6 +1,9 @@
 /*
 Knapsack in O(w√w) (w è la somma dei pesi)
 
+Difficoltà: ****
+Importanza: **
+
 teoria:
  - https://training.olinfo.it/cph.pdf#page=264
 
@@ -22,7 +25,7 @@ using ll = long long;
 constexpr int MAXN = 1e5+10;
 constexpr int MAXW = 1e5 + 10;
 
-bitset<MAXW> knapsack(int N, vi &w) {
+bitset<MAXW> knapsack(vi &w) {
 
     forall(k, 1, MAXW) {
         for(int i=2; w[k]>i; i*=2) {

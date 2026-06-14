@@ -1,6 +1,9 @@
 /*
 Algoritmo alternativo per SCC
 
+Difficoltà: ***
+Importanza: **
+
 teoria:
  - https://cp-algorithms.com/graph/strongly-connected-components.html
 

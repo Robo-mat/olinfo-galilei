@@ -1,6 +1,9 @@
 /*
 funzione Z e prefix
 
+Difficoltà: ****
+Importanza: **
+
 teoria:
  - pdf di Carlin, pag. 6 (prefix), 13 (Z)
 

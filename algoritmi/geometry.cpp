@@ -2,6 +2,9 @@
 Funzioni varie di geometria: vettori, area di un poligono,
 point in polygon, convex hull,...
 
+Difficoltà: ***
+Importanza: ***
+
 teoria:
  - https://wiki.olinfo.it/2024/geocomp.pdf
 

@@ -2,6 +2,9 @@
 Hashing di una stringa e pattern matching
 Per una versione leggermante più semplice e versatile vedere hashing2.cpp
 
+Difficoltà: ***
+Importanza: ***
+
 teoria:
  - pdf di Carlin, pag. 9
  - https://training.olinfo.it/cph.pdf#page=255

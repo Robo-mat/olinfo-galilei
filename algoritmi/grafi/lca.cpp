@@ -2,6 +2,9 @@
 LCA (Lowes Common Cncestor): dati due nodi a,b di un albero,
 trova il nodo con profondità massima che è antenato sia di a che di b
 
+Difficoltà: ***
+Importanza: ***
+
 teoria:
  - https://training.olinfo.it/cph.pdf#page=177
 

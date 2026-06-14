@@ -1,6 +1,9 @@
 /*
 Inversione di moebius
 
+Difficoltà: ****
+Importanza: *
+
 teoria:
  - https://codeforces.com/blog/entry/53925
  - https://nafis277.github.io/Notes/NTFunctions.pdf

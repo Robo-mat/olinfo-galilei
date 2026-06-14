@@ -2,6 +2,9 @@
 kth ancestor (k-esimo antenato): dato un albero, trova il nodo a cui si arriva
 percorrendo k archi in direzione della radice dal nodo i
 
+Difficoltà: ***
+Importanza: ***
+
 teoria:
  - https://training.olinfo.it/cph.pdf#page=173
 

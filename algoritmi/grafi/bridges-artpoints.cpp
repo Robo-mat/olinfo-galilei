@@ -1,6 +1,9 @@
 /*
 Bridges e articulation points con il DFS tree
 
+Difficoltà: ***
+Importanza: ***
+
 teoria:
  - pdf di Carlin, pag. 45 (bridges), 47 (artpoints)
  - https://codeforces.com/blog/entry/68138 (DFS tree in generale)
@@ -37,6 +40,8 @@ void find_low(int s, vi &low, vi &tin) {
             bool ret = dfs(dfs, v);
             low[v] = min(low[v], ret? low[c] : tin[c]);
         }
+
+        return 0;
     };
 
     dfs(dfs, s);

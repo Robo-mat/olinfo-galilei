@@ -1,6 +1,9 @@
 /*
 FFT iterativo, più veloce
 
+Difficoltà: ****
+Importanza: **
+
 teoria:
  - https://cp-algorithms.com/algebra/fft.html
 
