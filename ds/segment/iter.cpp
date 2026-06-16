@@ -8,7 +8,7 @@ teoria:
  - https://codeforces.com/blog/entry/18051
 
 problemi:
- - stessi del segment tree classico
+ - vedi classic.cpp
 */
 
 #include <bits/stdc++.h>

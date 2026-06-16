@@ -1,3 +1,18 @@
+/*
+Small to large per DP/query offline su alberi in O(NlogN)
+Rimuove un fattore log rispatto all'implementazione classica
+usando una ds globale con update e query in O(1) (in questo caso l'array delle frequenze)
+
+Difficoltà: ****
+Importanza: ***
+
+teoria:
+ - https://wiki.olinfo.it/2024/tree_decomposition.pdf (prima parte)
+
+problemi:
+ - vedi small2large-Nlog2N.cpp
+*/
+
 #include <bits/stdc++.h>
 
 #define sz(x) (int)(x).size()
@@ -13,6 +28,8 @@ vector<vi> G;
 vi C;
 vi ans;
 
+// ds globale
+// può essere qualunque cosa
 vi V;
 int cnt = 0;
 

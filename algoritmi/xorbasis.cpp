@@ -6,7 +6,7 @@ Importanza: *
 
 teoria:
  - https://codeforces.com/blog/entry/100066
- 
+
 problemi:
  - https://cses.fi/problemset/task/3191
  - https://cses.fi/problemset/task/3211

@@ -11,7 +11,6 @@ teoria:
 problemi:
  - https://cses.fi/problemset/task/1693
  - https://training.olinfo.it/task/oii_matita
- - (non credo ci sia molto più dell'implementazione diretta)
 */
 
 #include <bits/stdc++.h>

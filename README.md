@@ -12,15 +12,15 @@ I file sono divisi in tre sezioni:
 
 Ogni file ~~ha~~ dovrebbe avere un commento all'inizio che spiega brevemente la tecnica e provvede link a spiegazioni e problemi di pratica. I problemi dovrebbero essere in ordine di difficoltà.
 
-In ogni file ~~c'è~~ ci dovrebbe essere la funzione main con test del funzionamento ed esempi di utilizzo (oppure la soluzione ad un problema di cses)
+In ogni file ~~c'è~~ ci dovrebbe essere la funzione main con test del funzionamento ed esempi di utilizzo (oppure la soluzione ad un problema di cses).
 
 ## Classificazione delle tecniche
 
-Ogni file (o sezione di un file) avrà (quando avrò tempo e voglia lo finirò) due indicatori: la difficoltà e l'importanza
+Ogni file (o sezione di un file) avrà due indicatori: la difficoltà e l'importanza
 
 ### 1. Difficoltà
 
-|       |         |
+| livello | descrizione |
 |-------|---------|
 | *     | Molto semplice, non servono preconcetti |
 | **    | Semplice ma non intuitivo |
@@ -30,7 +30,7 @@ Ogni file (o sezione di un file) avrà (quando avrò tempo e voglia lo finirò) 
 
 ### 2. Importanza
 
-|       |         |
+| livello | descrizione |
 |-------|---------|
 | *     | Non servirà mai ma è interessante |
 | **    | Si trova su alcuni problemi / può servire a rendere più semplici altri che si fanno anche senza |
@@ -41,8 +41,8 @@ Ogni file (o sezione di un file) avrà (quando avrò tempo e voglia lo finirò) 
 
 ### TODO: file da riguardare
 
-- treap.cpp (manca la descrizione)
 - treap2.cpp (manca la descrizione)
-- bfs.cpp (manca la descrizione, da sistemare)
-- small2large*.cpp (mancano i link)
-- spfa.cpp (manca la descrizione)
+- bfs.cpp (da sistemare, manca la descrizione)
+- centroid.cpp (manca il main)
+- poset.cpp (manca il main)
+- imtreap.cpp (da finire)

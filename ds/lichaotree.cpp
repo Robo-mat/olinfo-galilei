@@ -5,7 +5,7 @@ Difficoltà: ****
 Importanza: ***
 
 teoria:
- - https://cp-algorithms.com/geometry/convex_hull_trick.html
+ - https://cp-algorithms.com/geometry/convex_hull_trick.html#li-chao-tree
 
 problemi:
  - https://cses.fi/problemset/task/2085

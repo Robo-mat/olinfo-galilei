@@ -6,19 +6,14 @@ Difficoltà: ***
 Importanza: ***
 
 teoria:
- - 
+ - https://cp-algorithms.com/graph/bellman_ford.html#shortest-path-faster-algorithm-spfa
 
 problemi:
+ - https://cses.fi/problemset/task/1673
  - 
 */
 
 #include <bits/stdc++.h>
-
-#ifdef DEBUG
-    #define debug(...) println(clog, __VA_ARGS__)
-#else
-    #define debug(...)
-#endif
 
 using namespace std;
 
@@ -50,21 +45,20 @@ bool spfa(vl &D, int st, const vb &reach) { // ritorna true se NON c'è un ciclo
         int v = Q.front();
         Q.pop();
 
-        debug("pop {} d {}", v, D[v]);
-
         inq[v] = 0;
 
         for(auto [c, w]:G[v]) {
             if(D[c] < D[v]+w) {
                 D[c] = D[v]+w;
 
-                if(!reach[c]) continue;
                 if(inq[c]) continue;
+
+                // IMPORTANTE: se c'è un ciclo negativo ma non è nel percorso
+                // che ci interessa (non si può raggiungere la fine da qui) non va contato
+                if(!reach[c]) continue; 
 
                 Q.push(c);
                 inq[c] = 1;
-
-                debug("push {} d {}", c, D[c]);
 
                 cnt[c]++;
                 if(cnt[c] > N) return 0;
@@ -75,7 +69,7 @@ bool spfa(vl &D, int st, const vb &reach) { // ritorna true se NON c'è un ciclo
     return 1;
 }
 
-vb can_reach(int end) {
+vb can_reach(int end) { // bfs per trovare i nodi che possono raggiungere il nodo end
     queue<int> Q;
 
     vb reach(N);
@@ -111,14 +105,12 @@ int main() {
         cin>>a>>b>>w;
         a--, b--;
         G[a].push_back({b, w});
-        Gt[b].push_back({a, w});
+        Gt[b].push_back({a, w}); // grafo trasposto, serve per calcolare reach
     }
 
     vl D;
 
     vb reach = can_reach(N-1);
-
-    debug("reach {}", reach);
 
     bool res = spfa(D, 0, reach);
 

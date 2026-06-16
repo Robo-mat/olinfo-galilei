@@ -89,7 +89,7 @@ int main() {
     vb ass;
 
 
-    // es.1 SAT
+    // test 1 (SAT)
 
     int V1 = 4;
 
@@ -111,7 +111,7 @@ int main() {
     assert(verify_2SAT(C1, ass));
 
 
-    // es.2 UNSAT
+    // test 2 (UNSAT)
     
     int V2 = 3;
 

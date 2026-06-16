@@ -1,5 +1,5 @@
 /*
-LCA (Lowes Common Cncestor): dati due nodi a,b di un albero,
+LCA (Lowest Common Cncestor): dati due nodi a,b di un albero,
 trova il nodo con profondità massima che è antenato sia di a che di b
 
 Difficoltà: ***

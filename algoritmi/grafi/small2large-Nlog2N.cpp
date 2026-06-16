@@ -5,11 +5,12 @@ Difficoltà: ***
 Importanza: ***
 
 teoria:
- - 
+ - https://wiki.olinfo.it/2024/tree_decomposition.pdf (prima parte)
 
 problemi:
- - 
-
+ - https://cses.fi/problemset/task/1139
+ - https://training.olinfo.it/task/subtreemode (per fullare serve la NlogN)
+ - https://training.olinfo.it/task/ois_median
 */
 
 #include <bits/stdc++.h>

@@ -11,7 +11,6 @@ teoria:
 problemi:
  - https://cses.fi/problemset/task/2076
  - https://cses.fi/problemset/task/2077
- - TODO: trovare qualcosa di più delle implementazioni dirette
 */
 
 #include <bits/stdc++.h>

@@ -1,5 +1,26 @@
-#include<bits/stdc++.h>
+/*
+Treap: albero binario di ricerca bilanciato randomizzato
+In questa versione funge da set ordinato
+con possibilità di fare query su range o di ricavare un elemento dall'indice
+
+Difficoltà: ****
+Importanza: ***
+
+teoria:
+ - https://cp-algorithms.com/data_structures/treap.html
+ - https://wiki.olinfo.it/2024/treaps.pdf
+
+problemi:
+ - https://training.olinfo.it/task/vasi2
+ - https://cses.fi/problemset/task/2074
+ - https://cses.fi/problemset/task/2072/
+ - https://qoj.ac/problem/12237
+*/
+
+#include <bits/stdc++.h>
+
 using namespace std;
+
 using ll = long long;
 
 using vl = vector<ll>;
@@ -89,6 +110,12 @@ pnode merge_generic(pnode a, pnode b) {
     return a;
 }
 
+pnode search(pnode t, ll key) {
+    while(t && t->key != key)
+        t = (t->key > key)? t->l : t->r;
+    return t;
+}
+
 void insert(pnode &t, ll key) {
     if(search(t, key)) return;
     pnode l, r;
@@ -131,12 +158,6 @@ pnode node_by_index(pnode t, int idx) {
             t = t->r;
         }
     }
-    return t;
-}
-
-pnode search(pnode t, ll key) {
-    while(t && t->key != key)
-        t = (t->key > key)? t->l : t->r;
     return t;
 }
 

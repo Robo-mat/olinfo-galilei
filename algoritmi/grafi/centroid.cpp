@@ -86,3 +86,7 @@ struct centroid {
         return v;
     };
 };
+
+int main() {
+    
+}

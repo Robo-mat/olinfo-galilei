@@ -4,6 +4,9 @@ CHT per rette con coefficiente angolare crescente/decrescente
 Difficoltà: ****
 Importanza: **
 
+teoria:
+ - Questa versione non so dove trovarla!!!
+
 problemi:
  - https://cses.fi/problemset/task/2084
 */
