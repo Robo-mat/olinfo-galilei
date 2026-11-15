@@ -1,3 +1,16 @@
+/*
+Simulated annealing per trovare soluzioni approssimate a problemi difficili (es. TSP)
+
+Difficoltà: ***
+Importanza: *
+
+teoria:
+ - https://cp-algorithms.com/num_methods/simulated_annealing.html
+
+problemi:
+ - boh
+*/
+
 #include <bits/stdc++.h>
 
 using namespace std;
