@@ -4,11 +4,11 @@ Maximum matching, minimum vertex cover e maximum independent set in un grafo bip
 Difficoltà: ****
 Importanza: ***
 
-teoria:
+Teoria:
  - https://cp-algorithms.com/graph/kuhn_maximum_bipartite_matching.html
  - https://tryalgo.org/en/matching/2016/08/05/konig/
 
-problemi:
+Problemi:
  - https://cses.fi/problemset/task/1696
  - https://training.olinfo.it/task/ois_airstrike
  - https://training.olinfo.it/task/ois_maxislands

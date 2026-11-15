@@ -5,11 +5,11 @@ Solitamente può essere sostituito dall'index compression ma non quando le query
 Difficoltà: ***
 Importanza: ***
 
-teoria:
+Teoria:
  - pdf di Carlin, pag. 29
  - https://cp-algorithms.com/data_structures/segment_tree.html#dynamic-segment-tree
 
-problemi:
+Problemi:
  - https://cses.fi/problemset/task/1144 (si può fare anche con index compression)
 */
 

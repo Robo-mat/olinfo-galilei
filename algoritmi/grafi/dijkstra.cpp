@@ -4,11 +4,11 @@ Algoritmo di Dijkstra per SSSP (Single Source Shortest Path) in un grafo senza p
 Difficoltà: ***
 Importanza: ****
 
-teoria:
+Teoria:
  - dappertutto
  - https://training.olinfo.it/cph.pdf#page=136
 
-problemi:
+Problemi:
  - https://training.olinfo.it/task/dijkstra
  - https://cses.fi/problemset/task/1195
  - https://training.olinfo.it/task/movingfaster

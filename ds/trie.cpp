@@ -4,11 +4,11 @@ Trie: struttura dati per cercare efficientemente corrispondenze tra un dizionari
 Difficoltà: ***
 Importanza: ***
 
-teoria:
+Teoria:
  - pdf di Carlin, pag. 16
  - https://training.olinfo.it/cph.pdf#page=253
 
-problemi:
+Problemi:
  - https://cses.fi/problemset/task/1731
  - https://training.olinfo.it/task/icecream
 */

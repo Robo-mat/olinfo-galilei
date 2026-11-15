@@ -5,10 +5,10 @@ Utile per maxflow-mincost
 Difficoltà: ***
 Importanza: ***
 
-teoria:
+Teoria:
  - https://cp-algorithms.com/graph/bellman_ford.html#shortest-path-faster-algorithm-spfa
 
-problemi:
+Problemi:
  - https://cses.fi/problemset/task/1673
  - 
 */

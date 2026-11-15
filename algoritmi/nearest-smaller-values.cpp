@@ -5,12 +5,12 @@ Idea simile per MinK : minK[i] = indice del minimo elemento in v[i..i+K)
 Difficoltà: **
 Importanza: ****
 
-teoria:
+Teoria:
  - pdf di Carlin, pag. 33
  - https://cses.fi/problemset/model/1645/
  - https://cp-algorithms.com/data_structures/stack_queue_modification.html
 
-problemi:
+Problemi:
  - https://cses.fi/problemset/model/1645/
  - https://cses.fi/problemset/task/1142
  - https://cses.fi/problemset/task/1147

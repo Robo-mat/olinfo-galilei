@@ -7,7 +7,7 @@ Importanza: ***
 H(s) = sum( s[i] * p ^ (len(s) - i - 1) )
 H[l..r) = H[0..r) - H[0..l) * p ^ (r-l)
 
-teoria ed esercizi: vedi hashing.cpp
+Teoria e problemi: vedi hashing.cpp
 */
 
 #include <bits/stdc++.h>

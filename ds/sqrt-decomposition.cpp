@@ -6,11 +6,11 @@ ma range update - non implementato qui - e query hanno complessità O(√N)
 Difficoltà: **
 Importanza: ***
 
-teoria:
+Teoria:
  - https://training.olinfo.it/cph.pdf#page=261
  - https://cp-algorithms.com/data_structures/sqrt_decomposition.html
 
-problemi:
+Problemi:
  - vedi segment/classic.cpp (non tutti i problemi saranno risolvibili - O(√N) è spesso troppo lento)
 */
 

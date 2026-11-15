@@ -5,10 +5,10 @@ Complessità: O(N^2M) / O(Msqrt(N)) (capacità 1)
 Difficoltà: ****
 Importanza: **
 
-teoria:
+Teoria:
  - https://cp-algorithms.com/graph/edmonds_karp.html
 
-problemi:
+Problemi:
  - vedi maxflow-edkarp.cpp
 */
 

@@ -4,11 +4,11 @@ Segment tree, versione ricorsiva. Risponde a query su sottoarray (somma) con poi
 Difficoltà: ***
 Importanza: ****
 
-teoria:
+Teoria:
  - pdf di Carlin, pag. 19
  - https://training.olinfo.it/cph.pdf#page=99
 
-problemi:
+Problemi:
  - https://cses.fi/problemset/task/1649
  - https://cses.fi/problemset/task/1651
  - https://training.olinfo.it/task/ois_renovations

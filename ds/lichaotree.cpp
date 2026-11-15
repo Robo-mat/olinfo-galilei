@@ -4,10 +4,10 @@ Li Chao Tree per CHT generico
 Difficoltà: ****
 Importanza: ***
 
-teoria:
+Teoria:
  - https://cp-algorithms.com/geometry/convex_hull_trick.html#li-chao-tree
 
-problemi:
+Problemi:
  - https://cses.fi/problemset/task/2085
  - https://training.olinfo.it/task/ois_boring
 */

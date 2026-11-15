@@ -6,11 +6,11 @@ modifiche agli elementi e/o alle posizioni (es.reverse, cut and paste,...)
 Difficoltà: ****
 Importanza: ***
 
-teoria:
+Teoria:
  - https://cp-algorithms.com/data_structures/treap.html
  - https://wiki.olinfo.it/2024/treaps.pdf
 
-problemi:
+Problemi:
  - https://training.olinfo.it/task/vasi2
  - https://cses.fi/problemset/task/2074
  - https://cses.fi/problemset/task/2072/

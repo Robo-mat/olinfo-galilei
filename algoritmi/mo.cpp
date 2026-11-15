@@ -5,11 +5,11 @@ Ordina le query in base al blocco a cui appartiene l'estremo sinistro degli inte
 Difficoltà: ***
 Importanza: ***
 
-teoria:
+Teoria:
  - https://training.olinfo.it/cph.pdf#page=265
  - https://cp-algorithms.com/data_structures/sqrt_decomposition.html#mos-algorithm
 
-problemi:
+Problemi:
  - https://cses.fi/problemset/task/1734
 */
 

@@ -4,11 +4,11 @@ Connettività dinamica: risponde a query di aggiunte/rimozioni di archi offline
 Difficoltà: ****
 Importanza: **
 
-teoria:
+Teoria:
  - https://cp-algorithms.com/data_structures/deleting_in_log_n.html
  - https://wiki.olinfo.it/it/lezioni/advanced/connettivita-dinamica
 
-problemi:
+Problemi:
  - https://cses.fi/problemset/task/2133
  - https://training.olinfo.it/task/ois_andqueries
 */

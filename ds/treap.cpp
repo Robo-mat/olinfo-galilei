@@ -6,11 +6,11 @@ con possibilità di fare query su range o di ricavare un elemento dall'indice
 Difficoltà: ****
 Importanza: ***
 
-teoria:
+Teoria:
  - https://cp-algorithms.com/data_structures/treap.html
  - https://wiki.olinfo.it/2024/treaps.pdf
 
-problemi:
+Problemi:
  - non ne conosco con questa versione (sono tutti col treap implicito)
 */
 

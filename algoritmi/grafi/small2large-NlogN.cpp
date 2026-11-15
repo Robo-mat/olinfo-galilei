@@ -6,10 +6,10 @@ usando una ds globale con update e query in O(1) (in questo caso l'array delle f
 Difficoltà: ****
 Importanza: ***
 
-teoria:
+Teoria:
  - https://wiki.olinfo.it/2024/tree_decomposition.pdf (prima parte)
 
-problemi:
+Problemi:
  - vedi small2large-Nlog2N.cpp
 */
 

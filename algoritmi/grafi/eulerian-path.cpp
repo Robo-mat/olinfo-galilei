@@ -4,11 +4,11 @@ Cammini e cicli euleriani (percorsi che passano per ogni arco di un arfo non dir
 Difficoltà: ***
 Importanza: **
 
-teoria:
+Teoria:
  - pdf di Carlin, pag. 40
  - https://training.olinfo.it/cph.pdf#page=183
 
-problemi:
+Problemi:
  - https://cses.fi/problemset/task/1693
  - https://training.olinfo.it/task/oii_matita
 */

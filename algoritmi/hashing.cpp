@@ -5,11 +5,11 @@ Per una versione leggermante più semplice e versatile vedere hashing2.cpp
 Difficoltà: ***
 Importanza: ***
 
-teoria:
+Teoria:
  - pdf di Carlin, pag. 9
  - https://training.olinfo.it/cph.pdf#page=255
 
-problemi:
+Problemi:
  - https://training.olinfo.it/task/ois_periodicwords
  - https://training.olinfo.it/task/ois_casino
  - https://training.olinfo.it/task/ois_carry

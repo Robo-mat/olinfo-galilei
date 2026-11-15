@@ -5,11 +5,11 @@ Complessità: O(N*M^2)
 Difficoltà: ****
 Importanza: ***
 
-teoria:
+Teoria:
  - https://cp-algorithms.com/graph/edmonds_karp.html
  - https://wiki.olinfo.it/it/2026/stage/2 (lezione sui flussi)
 
-problemi:
+Problemi:
  - https://cses.fi/problemset/task/1694/
  - vedi il link della wiki
 */

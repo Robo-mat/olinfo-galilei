@@ -4,10 +4,10 @@ XOR basis
 Difficoltà: ****
 Importanza: *
 
-teoria:
+Teoria:
  - https://codeforces.com/blog/entry/100066
 
-problemi:
+Problemi:
  - https://cses.fi/problemset/task/3191
  - https://cses.fi/problemset/task/3211
 */

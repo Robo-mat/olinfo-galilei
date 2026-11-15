@@ -5,11 +5,11 @@ Complessità: O(N^3) (grafi densi) / O(N^2.5) (grafi con M~N)
 Difficoltà: ****
 Importanza: **
 
-teoria:
+Teoria:
  - https://cp-algorithms.com/graph/push-relabel.html
  - https://cp-algorithms.com/graph/push-relabel-faster.html
 
-problemi:
+Problemi:
  - vedi maxflow-edkarp.cpp
 */
 

@@ -5,10 +5,10 @@ trova il nodo con profondità massima che è antenato sia di a che di b
 Difficoltà: ***
 Importanza: ***
 
-teoria:
+Teoria:
  - https://training.olinfo.it/cph.pdf#page=177
 
-problemi:
+Problemi:
  - https://cses.fi/problemset/task/1688
  - https://training.olinfo.it/task/lca
  - https://training.olinfo.it/task/weoi_multihop

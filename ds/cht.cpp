@@ -4,10 +4,10 @@ CHT per rette con coefficiente angolare crescente/decrescente
 Difficoltà: ****
 Importanza: **
 
-teoria:
+Teoria:
  - Questa versione non so dove trovarla!!!
 
-problemi:
+Problemi:
  - https://cses.fi/problemset/task/2084
 */
 

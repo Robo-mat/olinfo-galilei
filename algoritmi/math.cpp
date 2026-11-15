@@ -4,11 +4,11 @@ Matematica: divisori, numeri primi, inversi modulari, fattoriali, binomiali,...
 Difficoltà: varia (da ** a ****)
 Importanza: varia (da * a *****)
 
-teoria:
+Teoria:
  - https://training.olinfo.it/cph.pdf#page=207
  - https://training.olinfo.it/cph.pdf#page=217
 
-problemi:
+Problemi:
  - troppi per segnarli qui
 */
 

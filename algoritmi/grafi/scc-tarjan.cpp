@@ -4,10 +4,10 @@ Algoritmo alternativo per SCC
 Difficoltà: ***
 Importanza: **
 
-teoria:
+Teoria:
  - https://cp-algorithms.com/graph/strongly-connected-components.html
 
-problemi:
+Problemi:
  - vedi scc-kosaraju.cpp
 */
 

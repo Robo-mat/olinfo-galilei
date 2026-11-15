@@ -5,11 +5,11 @@ Due nodi u,v in un grafo diretto sono nella stessa SCC sse esiste almeno un perc
 Difficoltà: ***
 Importanza: ***
 
-teoria:
+Teoria:
  - pdf di Carlin, pag. 36
  - https://training.olinfo.it/cph.pdf#page=167
 
-problemi:
+Problemi:
  - https://cses.fi/problemset/task/1686
  - https://cses.fi/problemset/task/1683
  - https://training.olinfo.it/task/ois_dogtrick2

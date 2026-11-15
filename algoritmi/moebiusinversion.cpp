@@ -4,11 +4,11 @@ Inversione di moebius
 Difficoltà: ****
 Importanza: *
 
-teoria:
+Teoria:
  - https://codeforces.com/blog/entry/53925
  - https://nafis277.github.io/Notes/NTFunctions.pdf
 
-problemi:
+Problemi:
  - https://cses.fi/problemset/task/2417
 
 */

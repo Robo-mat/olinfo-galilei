@@ -9,10 +9,10 @@ NOTA: in tutto il file, i poligoni sono rappresentati come array di vertici
 Difficoltà: ***
 Importanza: ***
 
-teoria:
+Teoria:
  - https://wiki.olinfo.it/2024/geocomp.pdf
 
-problemi:
+Problemi:
  - https://training.olinfo.it/task/triangoli
  - https://cses.fi/problemset/task/2193 (e altri dalla sezione geometria di cses)
 */

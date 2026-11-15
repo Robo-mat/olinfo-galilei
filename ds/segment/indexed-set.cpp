@@ -6,9 +6,9 @@ sapendo in precedenza tutti i valori che saranno mai inseriti (necessario per fa
 Difficoltà: ***
 Importanza: ***
 
-teoria: /
+Teoria: /
 
-problemi:
+Problemi:
  - https://training.olinfo.it/task/tai_gita
 */
 

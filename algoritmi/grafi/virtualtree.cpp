@@ -8,10 +8,10 @@ the minimal set P such that S ⊆ P and P is closed under the LCA operation.
 Difficoltà: ****
 Importanza: **
 
-teoria:
+Teoria:
  - https://codeforces.com/blog/entry/140066
 
-problemi:
+Problemi:
  - https://codeforces.com/contest/613/problem/D
  - https://training.olinfo.it/task/iiot_butea
  - vedi il blog di cf

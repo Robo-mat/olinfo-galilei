@@ -4,10 +4,10 @@ variante iterativa del segment tree classico
 Difficoltà: ***
 Importanza: **
 
-teoria:
+Teoria:
  - https://codeforces.com/blog/entry/18051
 
-problemi:
+Problemi:
  - vedi classic.cpp
 */
 
@@ -24,7 +24,7 @@ const ll IDENTITY = 0;
 
 struct segment {
     int N;
-    vector<ll> T;
+    vl T;
 
     segment() {};
     segment(int n, const vl &V){
@@ -62,6 +62,10 @@ struct segment {
     ll query(int i){
         return T[i+N];
     }
+};
+
+struct lsegment {
+    
 };
 
 int main(){

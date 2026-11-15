@@ -4,11 +4,11 @@ Bridges e articulation points con il DFS tree
 Difficoltà: ***
 Importanza: ***
 
-teoria:
+Teoria:
  - pdf di Carlin, pag. 45 (bridges), 47 (artpoints)
  - https://codeforces.com/blog/entry/68138 (DFS tree in generale)
 
-problemi:
+Problemi:
  - https://cses.fi/problemset/task/2076
  - https://cses.fi/problemset/task/2077
 */

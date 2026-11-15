@@ -4,12 +4,12 @@ DSU, DSU con rollback, MST (algoritmo di Kruskal)
 Difficoltà: **
 Importanza: ****
 
-teoria:
+Teoria:
  - https://training.olinfo.it/cph.pdf#page=151 (Kruskal)
  - https://training.olinfo.it/cph.pdf#page=155 (DSU)
  - https://cp-algorithms.com/data_structures/disjoint_set_union.html
 
-problemi:
+Problemi:
  - https://training.olinfo.it/task/connessioni
  - https://training.olinfo.it/task/ois_vapoare
  - https://training.olinfo.it/task/sortilegio_torneo

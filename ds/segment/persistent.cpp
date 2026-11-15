@@ -4,11 +4,11 @@ Segment tree persistente: permette di rispondere online a query su versioni pass
 Difficoltà: ***
 Importanza: ***
 
-teoria:
+Teoria:
  - pdf di Carlin, pag. 27
  - https://cp-algorithms.com/data_structures/segment_tree.html#preserving-the-history-of-its-values-persistent-segment-tree
 
-problemi:
+Problemi:
  - https://training.olinfo.it/task/figurines
  - https://training.olinfo.it/task/ois_manymax
 */

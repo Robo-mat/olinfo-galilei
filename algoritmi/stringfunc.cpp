@@ -4,11 +4,11 @@ Z function, prefix function e suffix array
 Difficoltà: ****
 Importanza: **
 
-teoria:
+Teoria:
  - pdf di Carlin, pag. 6 (prefix), 13 (Z)
  - https://cp-algorithms.com/string/suffix-array.html
 
-problemi:
+Problemi:
  - nessuno, usa hashing
 */
 

@@ -6,10 +6,10 @@ in pratica si usa per molte cose diverse
 Difficoltà: ****
 Importanza: **
 
-teoria:
+Teoria:
  - https://wiki.olinfo.it/it/lezioni/advanced/fft
 
-problemi:
+Problemi:
  - https://cses.fi/problemset/task/2113/
  - https://cses.fi/problemset/task/2112
  - https://cses.fi/problemset/task/2111

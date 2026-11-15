@@ -4,10 +4,10 @@ Simulated annealing per trovare soluzioni approssimate a problemi difficili (es.
 Difficoltà: ***
 Importanza: *
 
-teoria:
+Teoria:
  - https://cp-algorithms.com/num_methods/simulated_annealing.html
 
-problemi:
+Problemi:
  - boh
 */
 

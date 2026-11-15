@@ -4,10 +4,10 @@ Algoritmo di Floyd-Warshall per determinare la distanza minima tra ogni coppia d
 Difficoltà: ***
 Importanza: **
 
-teoria:
+Teoria:
  - https://training.olinfo.it/cph.pdf#page=139
 
-problemi:
+Problemi:
  - https://cses.fi/problemset/task/1672
 */
 

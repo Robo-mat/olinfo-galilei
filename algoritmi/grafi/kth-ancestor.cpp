@@ -5,10 +5,10 @@ percorrendo k archi in direzione della radice dal nodo i
 Difficoltà: ***
 Importanza: ***
 
-teoria:
+Teoria:
  - https://training.olinfo.it/cph.pdf#page=173
 
-problemi:
+Problemi:
  - https://training.olinfo.it/task/ois_treeancestor
 */
 

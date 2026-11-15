@@ -6,11 +6,11 @@ e query su path e subtree (non implementate qui)
 Difficoltà: *****
 Importanza: *
 
-teoria:
+Teoria:
  - https://codeforces.com/blog/entry/75885 (implementazione)
  - https://courses.csail.mit.edu/6.851/spring21/scribe/lec19.pdf
 
-problemi:
+Problemi:
  - https://training.olinfo.it/task/preoii_taxi
 
 */

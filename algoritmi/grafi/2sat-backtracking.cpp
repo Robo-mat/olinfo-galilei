@@ -4,7 +4,11 @@ Algoritmo per 2SAT basato su backtracking (lineare) e dfs
 Difficoltà: ***
 Importanza: **
 
-Per i problemi vedi 2sat-scc.cpp
+Teoria:
+ - non esiste da nessuna parte
+
+Problemi:
+ - vedi 2sat-scc.cpp
 */
 
 #include <bits/stdc++.h>

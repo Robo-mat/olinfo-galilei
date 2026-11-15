@@ -4,10 +4,10 @@ Small to large per DP/query offline su alberi in O(Nlog^2N)
 Difficoltà: ***
 Importanza: ***
 
-teoria:
+Teoria:
  - https://wiki.olinfo.it/2024/tree_decomposition.pdf (prima parte)
 
-problemi:
+Problemi:
  - https://cses.fi/problemset/task/1139
  - https://training.olinfo.it/task/subtreemode (per fullare serve la NlogN)
  - https://training.olinfo.it/task/ois_median

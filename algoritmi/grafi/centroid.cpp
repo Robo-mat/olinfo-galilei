@@ -4,11 +4,11 @@ Centroid decomposition
 Difficoltà: ****
 Importanza: ***
 
-teoria:
+Teoria:
  - https://cp-algorithms.com/graph/centroid_decomposition.html
  - https://wiki.olinfo.it/2024/tree_decomposition.pdf
 
-problemi:
+Problemi:
  - https://training.olinfo.it/task/ois_tournaments
 */
 

@@ -4,10 +4,10 @@ Heavy Light Decomposition
 Difficoltà: ****
 Importanza: **
 
-teoria:
+Teoria:
  - https://cp-algorithms.com/graph/hld.html
 
-problemi:
+Problemi:
  - https://cses.fi/problemset/task/2134/
 */
 

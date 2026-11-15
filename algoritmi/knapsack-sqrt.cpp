@@ -4,10 +4,10 @@ Knapsack in O(w√w) (w è la somma dei pesi)
 Difficoltà: ****
 Importanza: **
 
-teoria:
+Teoria:
  - https://training.olinfo.it/cph.pdf#page=264
 
-problemi:
+Problemi:
  - https://cses.fi/problemset/task/1706
  - https://cses.fi/problemset/task/1159
 */

@@ -4,11 +4,11 @@ Fenwick tree (o binary indexed tree o BIT): simile ad un segment, più limitato 
 Difficoltà: **
 Importanza: **
 
-teoria:
+Teoria:
  - https://training.olinfo.it/cph.pdf#page=96
  - https://cp-algorithms.com/data_structures/fenwick.html (va più in dettaglio)
 
-problemi:
+Problemi:
  - vedi segment/classic.cpp
 */
 
