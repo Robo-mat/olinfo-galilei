@@ -24,7 +24,7 @@ using vi = vector<int>;
 const ll IDENTITY = 0;
 
 struct lsegment {
-    int N, N2;
+    int N;
     vl T, L;
 
     lsegment() {}
@@ -33,16 +33,15 @@ struct lsegment {
     }
 
     void init(int n, const vl &V){
-        N = n;
-        for(N2=1; N2<N; N2*=2);
+        for(N=1; N<n; N*=2);
 
-        T.assign(2*N2, IDENTITY);
-        L.assign(2*N2, IDENTITY);
+        T.assign(2*N, IDENTITY);
+        L.assign(2*N, IDENTITY);
         
-        for(int i=0; i<N; i++)
-            T[i+N2] = V[i];
+        for(int i=0; i<n; i++)
+            T[i+N] = V[i];
         
-        for(int i=N2-1; i>0; i--)
+        for(int i=N-1; i>0; i--)
             T[i] = T[2*i] + T[2*i +1];
     }
 
@@ -77,11 +76,11 @@ struct lsegment {
     }
 
     void upd(int l, int r, ll x){ // [l, r)
-        upd(1, 0, N2-1, l, r-1, x);
+        upd(1, 0, N-1, l, r-1, x);
     }
 
     void upd(int p, ll x){
-        upd(1, 0, N2-1, p, p, x);
+        upd(1, 0, N-1, p, p, x);
     }
 
     ll query(int i, int tl, int tr, int l, int r){ // [l, r]
@@ -95,11 +94,11 @@ struct lsegment {
     }
 
     ll query(int l, int r){ // [l, r)
-        return query(1, 0, N2-1, l, r-1);
+        return query(1, 0, N-1, l, r-1);
     }
 
     ll query(int p){
-        return query(1, 0, N2-1, p, p);
+        return query(1, 0, N-1, p, p);
     }
 
     void push(int i, int tl, int tr){
@@ -112,7 +111,7 @@ struct lsegment {
     }
 
     void push(){
-        push(1, 0, N2-1);
+        push(1, 0, N-1);
     }
 };
 
@@ -133,6 +132,6 @@ int main() {
     S.push();
     
     for(int i=0; i<N; i++)
-        cout<<S.T[i+S.N2]<<" ";
+        cout<<S.T[i+S.N]<<" ";
     cout<<"\n";
 }

@@ -34,7 +34,7 @@ struct node {
 };
 
 struct ssegment {
-    ll N, N2;
+    ll N;
     vector<node> T;
 
     ssegment() {}
@@ -43,8 +43,7 @@ struct ssegment {
     }
     
     void init(ll n){
-        N = n;
-        for(N2 = 1; N2<N; N2*=2);
+        for(N=1; N<n; N*=2);
 
         T.emplace_back();
     }
@@ -79,7 +78,7 @@ struct ssegment {
     }
 
     void upd(ll p, ll val){
-        upd(0, 0, N2-1, p, val);
+        upd(0, 0, N-1, p, val);
     }
 
     ll query(int i, ll tl, ll tr, ll l, ll r){ // [l, r]
@@ -93,7 +92,7 @@ struct ssegment {
     }
 
     ll query(ll l, ll r){ // [l, r)
-        return query(0, 0, N2-1, l, r-1);
+        return query(0, 0, N-1, l, r-1);
     }
 };
 

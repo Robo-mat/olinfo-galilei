@@ -1,5 +1,6 @@
 /*
-Dinic per maxflow/mincut in O(N^2M) o O(Msqrt(N))
+Dinic per maxflow/mincut
+Complessità: O(N^2M) / O(Msqrt(N)) (capacità 1)
 
 Difficoltà: ****
 Importanza: **
@@ -50,10 +51,9 @@ struct maxflow {
 
     maxflow(int N, int s, int t, vector<vector<pedge>> &G): N(N), s(s), t(t), G(G) {}
 
-    ll phase() {
-        pt.assign(N, 0);
+    bool bfs() {
+        
         dist.assign(N, 2*N);
-
         dist[s] = 0;
 
         queue<int> Q;
@@ -75,42 +75,44 @@ struct maxflow {
             }
         }
 
-        auto dfs = [&](auto dfs, int v, ll mn) -> ll {
-            if(v == t) return mn;
-
-            for(; pt[v]<ssize(G[v]); pt[v]++) {
-                auto [c, cap, capr] = G[v][pt[v]]->get(v);
-
-                if(cap == 0 || dist[c]!=dist[v]+1) continue;
-
-                ll ret = dfs(dfs, c, min(mn, cap));
-
-                if(ret == -1) continue;
-
-                cap -= ret;
-                capr += ret;
-                return ret;
-            }
-
-            return -1;
-        };
-        
-        ll flow = 0, cur;
-        while((cur = dfs(dfs, s, inf)) != -1) flow+=cur;
-        
-        return flow;
+        return dist[t] < 2*N;
     }
 
+    ll dfs(int v, ll mn) {
+        if(v == t) return mn;
+
+        for(; pt[v]<ssize(G[v]); pt[v]++) {
+            auto [c, cap, capr] = G[v][pt[v]]->get(v);
+
+            if(cap == 0 || dist[c]!=dist[v]+1) continue;
+
+            ll ret = dfs(c, min(mn, cap));
+
+            if(ret == -1) continue;
+
+            cap -= ret;
+            capr += ret;
+            return ret;
+        }
+
+        return -1;
+    };
+    
     ll run() {
         ll flow=0, cur;
 
-        while((cur = phase()) > 0) flow += cur;
+        while(bfs()) {
+            pt.assign(N, 0);
+            while((cur = dfs(s, inf)) != -1) flow += cur;
+        }
 
         return flow;
     }
 };
 
 int main() {
+    ios_base::sync_with_stdio(0);
+    cin.tie(0);
  
     int N, M;
     cin>>N>>M;

@@ -46,7 +46,7 @@ vi nsv(int N, const vl &V){ // Nearest Smaller Values (sinistra, strettamente mi
     return M;
 }
 
-vi minK(int N, const vl &V, int K){
+vi swmin(int N, const vl &V, int K) { // sliding window min
 
     vi M(N);
     deque<int> D;
@@ -73,7 +73,7 @@ int main(){
     M = nsv(N, V);
     assert(M[0] == -1 && M[2] == 0);
 
-    M = minK(N, V, 2);
+    M = swmin(N, V, 2);
     forall(i, 0, N) cout<<M[i]<<" ";
     cout<<"\n";
 

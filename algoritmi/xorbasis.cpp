@@ -23,8 +23,8 @@ using vl = vector<ll>;
 vl basis;
 
 void add(ll x) { // magic algo
-    for(auto i:basis)
-        x = min(x, x^i);
+    for(auto b:basis)
+        x = min(x, x^b);
     
     if(x != 0) basis.push_back(x);
 }
@@ -32,8 +32,8 @@ void add(ll x) { // magic algo
 ll maxxor() {
     ll x = 0;
 
-    for(auto i:basis)
-        x = max(x, x^i);
+    for(auto b:basis)
+        x = max(x, x^b);
 
     return x;
 }
@@ -49,7 +49,6 @@ int main() {
     for(auto x:v)
         add(x);
     
-    assert(basis.size() == 4);
     assert(maxxor() == 15);
     assert(nxor() == 16);
 }

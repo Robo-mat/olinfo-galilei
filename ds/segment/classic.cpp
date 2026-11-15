@@ -26,7 +26,7 @@ using vl = vector<ll>;
 const ll IDENTITY = 0;
 
 struct segment {
-    int N, N2;
+    int N;
     vl T;
 
     segment() {}
@@ -34,21 +34,20 @@ struct segment {
         init(n, V);
     }
 
-    void init(int n, const vl &V){
-        N = n;
-        for(N2=1; N2<N; N2*=2);
+    void init(int n, const vl &V) {
+        for(N=1; N<n; N*=2);
 
-        T.assign(2*N2, IDENTITY);
+        T.assign(2*N, IDENTITY);
         
-        for(int i=0; i<N; i++)
-            T[i+N2] = V[i];
+        for(int i=0; i<n; i++)
+            T[i+N] = V[i];
 
-        for(int i=N2-1; i>0; i--)
+        for(int i=N-1; i>0; i--)
             T[i] = T[2*i] + T[2*i+1];
     }
 
     void upd(int p, ll x){
-        p += N2;
+        p += N;
         T[p] = x;
         while(p>1){
             p/=2;
@@ -65,11 +64,11 @@ struct segment {
     }
 
     ll query(int l, int r){ //[l, r)
-        return query(1, 0, N2-1, l, r-1);
+        return query(1, 0, N-1, l, r-1);
     }
 
     ll query(int p){
-        return T[p+N2];
+        return T[p+N];
     }
 };
 

@@ -1,6 +1,6 @@
 /*
 Strongly connected components (SCC), algoritmo di Kosaraju
-Due nodi u,v in un grafo diretto sono nella stessa SCC sse esiste un percorso da u a v e viceversa
+Due nodi u,v in un grafo diretto sono nella stessa SCC sse esiste almeno un percorso da u a v e uno da v a u
 
 Difficoltà: ***
 Importanza: ***

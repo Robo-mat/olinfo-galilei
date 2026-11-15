@@ -66,7 +66,7 @@ pnode upd(pnode t) {
 
 void split(pnode t, pnode &l, pnode &r, ll key) {
     if(!t) {
-        l = r = NULL;
+        l = r = nullptr;
         return;
     }
 

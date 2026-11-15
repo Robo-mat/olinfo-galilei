@@ -2,7 +2,7 @@
 Virtual tree / Auxiliary tree
 Per rispondere a query su sottoinsiemi dei nodi di un albero
 
-The set of vertices of the Auxiliary Tree corresponding to S will be
+The set of vertices of the Auxiliary Tree corresponding to S is
 the minimal set P such that S ⊆ P and P is closed under the LCA operation.
 
 Difficoltà: ****

@@ -2,7 +2,7 @@
 Algoritmo di mo: risponde a query offline in O((q+n)sqrt(N))
 Ordina le query in base al blocco a cui appartiene l'estremo sinistro degli intervalli
 
-Difficoltà: ****
+Difficoltà: ***
 Importanza: ***
 
 teoria:
@@ -19,22 +19,22 @@ using namespace std;
 
 using vi = vector<int>;
 
-const int K = 3; // grandezza dei blocchi, non realistico
+constexpr int K = 300; // grandezza dei blocchi
 
-using query = array<int, 3>; // {l, r, idx}
+using query = array<int, 3>; // {l, r, q}
 
 struct sqrtdec {
     vi up, down;
-    int N, NK;
+    int N, B;
 
     sqrtdec(int n) {
         N = n;
 
-        NK = (N+K-1)/K; // ceil(N/K)
-        up.resize(NK);
-        down.resize(NK);
+        B = 1 + (N-1)/K; // ceil(N/K)
+        up.resize(B);
+        down.resize(B);
 
-        up[NK] = down.size()-N;
+        up[B-1] = down.size()-N;
     }
 
     void add(int i, int d) {
@@ -44,10 +44,10 @@ struct sqrtdec {
 
     int query() { // query di mex, minimo escluso
         int iu = 0;
-        for(; iu<NK; iu++)
+        for(; iu<B; iu++)
             if(up[iu] <= K) break;
         
-        if(iu == NK) return N;
+        if(iu == B) return N;
 
         int id = iu*K;
         while(down[id]!=0) id++;
@@ -71,7 +71,7 @@ vi mo(int N, vi &v, int Q, vector<query> &QS) { // risponde alle query offline
 
     sqrtdec SQ(N);
 
-    for(auto &[ql, qr, qi]:QS) {
+    for(const auto &[ql, qr, qi]:QS) {
         while(l>ql) SQ.add(v[--l], 1);
         while(r<qr) SQ.add(v[r++], 1);
         while(l<ql) SQ.add(v[l++], -1);
@@ -98,6 +98,7 @@ int main() {
     };
 
     vi ans = mo(N, v, Q, QS);
+    vi exp = {3,0,0,7,5};
 
-    assert(ans[0] == 3 && ans[2]==0 && ans[4]==5);
+    assert(ans == exp);
 }

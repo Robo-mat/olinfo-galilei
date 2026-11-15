@@ -66,7 +66,7 @@ int main() {
     for(int i=1; i<MAXVAL; i++)
         ans += mob[i] * C[i] * C[i];
 
-    ans = (ans-F[1])/2;
+    ans = (ans - F[1])/2;
     
     cout<<ans<<"\n";
 }

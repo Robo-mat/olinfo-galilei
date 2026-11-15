@@ -1,11 +1,12 @@
 /*
-Maximum matching in un grafo bipartito, collegato a minimum vertex cover e maximum independent set
+Maximum matching, minimum vertex cover e maximum independent set in un grafo bipartito
 
 Difficoltà: ****
-Importanza: **
+Importanza: ***
 
 teoria:
  - https://cp-algorithms.com/graph/kuhn_maximum_bipartite_matching.html
+ - https://tryalgo.org/en/matching/2016/08/05/konig/
 
 problemi:
  - https://cses.fi/problemset/task/1696
@@ -63,6 +64,39 @@ pair<int, vi> kuhn(vb &C, bool c) { // C[i] = colore del nodo i, c = colore di p
     return {cnt, M};
 }
 
+pair<vi, vi> find_vc_is(vb &C, vi &M) {
+
+    vb Z(N);
+    
+    auto dfs = [&](auto dfs, int v) -> void {
+        if(v == -1 || Z[v]) return;
+        Z[v] = 1;
+
+        if(C[v]) {
+            dfs(dfs, M[v]);
+            return;
+        }
+        
+        for(int c:G[v]) {
+            if(c == M[v]) continue;
+            dfs(dfs, c);
+        }
+    };
+
+    forall(i, 0, N) {
+        if(C[i] == 0 && M[i] == -1)
+            dfs(dfs, i);
+    }
+
+    vi V, I;
+    forall(i, 0, N) {
+        if(C[i] ^ Z[i]) I.push_back(i);
+        else V.push_back(i);
+    }
+
+    return {V, I};
+}
+
 pair<int, vb> divide() { // divide il grafo bipartito in due sezioni
     vb V(N);
     vb C(N);
@@ -113,8 +147,13 @@ int main() {
     auto [mcnt, M] = kuhn(C, cnt <= N/2);
 
     forall(i, 0, N)
-        cout<<i<<" "<<M[i]<<" "<<C[i]<<"\n";
+        if(M[i] < i) cout<<i<<" "<<M[i]<<"\n";
 
     assert(mcnt == 3);
     assert(M[0] == 1 && M[1] == 0);
+
+    auto [V, I] = find_vc_is(C, M);
+
+    assert(ssize(V) == mcnt);
+    assert(ssize(I) == N - mcnt);
 }

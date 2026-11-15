@@ -30,7 +30,7 @@ constexpr ll MOD = 1e9 + 7;
 Funzioni varie: bit count e divisori
 
 Difficoltà: **
-Importanza: ***** (a parte phi)
+Importanza: ***** (eccetto phi)
 */
 
 #define ctz __builtin_ctzll
@@ -39,6 +39,10 @@ Importanza: ***** (a parte phi)
 
 int log2(ll n){
     return 63 - clz(n);
+}
+
+int ceildiv(int a, int b) { // ceil(a/b)
+    return (a+b-1)/b;
 }
 
 int gcd(int a, int b){
@@ -89,21 +93,19 @@ vi all_phi(int n) {
 /*
 somma di floor(n/i) per i=1...n
 è anche la somma di d(i) per i=1...n
-con d(i) numero di divisori di i
+dove d(i) è il numero di divisori di i
 
 Difficoltà: **
 Importanza: ***
 */
 
 ll sumdiv(ll N) {
-    ll s = 0;
-    ll i;
+    ll s = 0, i;
 
-    for(i=1; i*i<=N; i++) {
+    for(i=1; i*i<=N; i++)
         s += N/i;
-    }
-
-    return 2*s - (i-1)*(i-1);
+    
+    return 2*s - (i-1) * (i-1);
 }
 
 
@@ -137,11 +139,19 @@ Difficoltà: ***
 Importanza: ****
 **/
 
-ll modexp(ll b, ll e){
+ll modexp(ll b, ll e){ // modulo costante (più veloce)
     if(e == 0) return 1;
     ll res = modexp(b, e/2);
     res = (res*res) % MOD;
     if(e%2) res = (res * b) % MOD;
+    return res;
+}
+
+ll modexp(ll b, ll e, ll m) { // modulo generico (più lento)
+    if(e == 0) return 1;
+    ll res = modexp(b, e/2, m);
+    res = (res*res) % m;
+    if(e%2) res = (res * b) % m;
     return res;
 }
 
@@ -203,6 +213,48 @@ ll fast_inverse(int i) {
 
 ll catalan(int n) { // catalan(n) = binomial(2n, n) / (n+1) = (2n)! / (n! (n+1)!)
     return (((fact[2*n] * inv_fact[n]) % MOD) * inv_fact[n+1]) % MOD;
+}
+
+/*
+Test di primalità Miller-Rabin
+
+Infallibile per valori < 2^32 (per valori più alti servono altre basi)
+
+Difficoltà: ***
+Importanza: *
+*/
+
+constexpr ll bases[] = {2, 7, 61};
+
+bool isprime(ll n) { // n*n deve stare in un ll
+    
+    if(n == 2 || n == 3 || n == 5) return 1;
+    if(n<=1 || n%2 == 0 || n%3 == 0 || n%5 == 0) return 0;
+
+    ll h = n-1;
+    
+    int k = __builtin_ctzll(h);
+    h >>= k;
+    
+    ll x;
+
+    for(auto b:bases) {
+        if(n == b) return 1;
+
+        x = modexp(b, h, n);
+
+        if(x == 1 || x == n-1) continue;
+
+        for(int j=1; j<k; j++) {
+            x = (x * x) % n;
+
+            if(x == 1 || x == n-1) break;
+        }
+
+        if(x != n-1) return 0;
+    }
+
+    return 1;
 }
 
 
@@ -276,4 +328,11 @@ int main(){
     assert((9 * fast_inverse(9)) % MOD == 1);
     
     assert(catalan(4) == 14);
+
+
+    assert(!isprime(1));
+    assert(isprime(3));
+    assert(isprime(101));
+    assert(!isprime(1233131767));
+    assert(isprime(1233131789));
 }

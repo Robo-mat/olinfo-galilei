@@ -1,0 +1,1 @@
+run() { g++ -fsanitize=address,undefined -g -Og -Wall -Wextra -Wshadow -std=c++23 -DDEBUG "$1.cpp" -o "$1" && "./$1"; }

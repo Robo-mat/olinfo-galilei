@@ -36,7 +36,7 @@ struct node {
 };
 
 struct psegment {
-    int N, N2;
+    int N;
     vector<node> T;
     vi roots;
 
@@ -47,17 +47,15 @@ struct psegment {
 
     void init(int n, const vl &V){
         roots.push_back(1);
+
+        for(N=1; N<n; N*=2);
+
+        T.resize(2*N);
+
+        for(int i=0; i<n; i++)
+            T[i+N].val = V[i];
         
-        N = n;
-
-        for(N2 = 1; N2<N; N2*=2);
-
-        T.resize(2*N2);
-
-        for(int i=0; i<N; i++)
-            T[i+N2].val = V[i];
-        
-        for(int i=N2-1; i>0; i--){
+        for(int i=N-1; i>0; i--){
             T[i].l = 2*i;
             T[i].r = 2*i+1;
             T[i].upd(T);
@@ -85,7 +83,7 @@ struct psegment {
     }
 
     void upd(int p, ll x){
-        int root = upd(roots.back(), 0, N2-1, p, x);
+        int root = upd(roots.back(), 0, N-1, p, x);
         roots.push_back(root);
     }
 
@@ -98,11 +96,11 @@ struct psegment {
     }
 
     ll query(int version, int l, int r){ // [l, r)
-        return query(roots[version], 0, N2-1, l, r-1);
+        return query(roots[version], 0, N-1, l, r-1);
     }
 
     ll query(int l, int r){ // [l, r)
-        return query(roots.back(), 0, N2-1, l, r-1);
+        return query(roots.back(), 0, N-1, l, r-1);
     }
 };
 

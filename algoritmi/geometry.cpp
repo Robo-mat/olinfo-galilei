@@ -2,6 +2,10 @@
 Funzioni varie di geometria: vettori, area di un poligono,
 point in polygon, convex hull,...
 
+NOTA: in tutto il file, i poligoni sono rappresentati come array di vertici
+      con il primo di essi ripetuto alla fine.
+
+
 Difficoltà: ***
 Importanza: ***
 

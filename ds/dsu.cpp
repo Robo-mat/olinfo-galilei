@@ -55,13 +55,10 @@ struct DSU { // versione modificata: union by size
 
 
 struct RDSU { // aggiunge rollback tenendo uno stack di modifiche
-    struct edit {
-        int a, pa, b, pb;
-    };
 
     int N;
     vi P;
-    stack<edit> E;
+    stack<pair<int, int>> E;
 
     RDSU(int N) {
         P.resize(N, -1);
@@ -76,22 +73,23 @@ struct RDSU { // aggiunge rollback tenendo uno stack di modifiche
         b = find(b);
 
         if(a == b) {
-            E.emplace(-1, -1, -1, -1);
+            E.emplace(-1, -1);
             return;
         }
 
         if(P[a] > P[b]) swap(a, b);
 
-        E.emplace(a, P[a], b, P[b]);
+        E.emplace(b, P[b]);
 
         P[a] += P[b];
         P[b] = a;
     }
 
     void rollback() {
-        auto [a, pa, b, pb] = E.top();
-        if(a == -1) return;
-        P[a] = pa, P[b] = pb;
+        auto [b, pb] = E.top();
+        if(b == -1) return;
+        P[P[b]] -= pb;
+        P[b] = pb;
     }
 };
 
@@ -133,5 +131,5 @@ int main(){
     vector<edge> E = { {2, 0, 1}, {1, 1, 2}, {1, 2, 3}, {1, 3, 4}, {1, 4, 0} }; // {w, a, b}
 
     auto [res, sum] = kruskal(N, M, E);
-    assert(res.size() == N-1 && sum == 4);
+    assert(ssize(res) == N-1 && sum == 4);
 }
