@@ -39,10 +39,9 @@ Ogni file (o sezione di un file) avrà due indicatori: la difficoltà e l'import
 | ***** | Necessario per fare CP |
 
 
-### TODO: file da riguardare
+## TODO: file da riguardare
 
 - treap2.cpp (manca la descrizione)
 - bfs.cpp (da sistemare, manca la descrizione)
 - centroid.cpp (manca il main)
 - poset.cpp (manca il main)
-- imtreap.cpp (da finire)

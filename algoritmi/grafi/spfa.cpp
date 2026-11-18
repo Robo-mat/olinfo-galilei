@@ -55,7 +55,7 @@ bool spfa(vl &D, int st, const vb &reach) { // ritorna true se NON c'è un ciclo
 
                 // IMPORTANTE: se c'è un ciclo negativo ma non è nel percorso
                 // che ci interessa (non si può raggiungere la fine da qui) non va contato
-                if(!reach[c]) continue; 
+                if(!reach[c]) continue;
 
                 Q.push(c);
                 inq[c] = 1;

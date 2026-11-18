@@ -72,7 +72,7 @@ pair<vi, int> SCC(int N, const vector<vi> &G) {
     return {scc, ncc};
 }
 
-auto var = [](int idx, bool neg) { return 2*idx + !neg; };
+int var(int idx, bool neg) { return 2*idx + !neg; };
 using clause = array<int, 2>;
 
 pair<bool, vb> solve_2SAT(int V, const vector<clause> &C) { // V = numero di variabili
@@ -91,7 +91,7 @@ pair<bool, vb> solve_2SAT(int V, const vector<clause> &C) { // V = numero di var
         if(scc[i] == scc[i+1])
             return {0, {}};
         
-        ass[i/2] = scc[i] < scc[i+1]; // l'outout di scc (kosaraju) è in ordine topologico
+        ass[i/2] = scc[i] < scc[i+1]; // l'output di scc (kosaraju) è in ordine topologico
     }
 
     return {1, ass};
