@@ -8,14 +8,18 @@ using namespace std;
     #define debug(...)
 #endif
 
-#define forall(i, s, e) for(int i=(s); i<(e); i++)
+#define forall(i, s, e) for(int i=(s); i<(e); i++) //NOLINT
 
 #define ssize(x) (int)(x).size()
 
+#define make_unique(x) (x).erase(rg::unique(x), end(x))
+
 #define group forward_as_tuple
 
-#define range(x) (x).begin(), (x).end()
-#define rrange(x) (x).rbegin(), (x).rend()
+namespace rg = ranges;
+namespace vs = views;
+
+#define rev vw::reverse
 
 using ll = long long;
 using ft = double;
