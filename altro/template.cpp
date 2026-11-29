@@ -12,7 +12,7 @@ using namespace std;
 
 #define ssize(x) (int)(x).size()
 
-#define make_unique(x) (x).erase(rg::unique(x), end(x))
+#define make_unique(x) (x).erase(unique(begin(x), end(x)), end(x))
 
 #define group forward_as_tuple
 
